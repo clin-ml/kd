@@ -1,0 +1,330 @@
+{
+  "features": [
+    {
+      "name": "baseline_maxZ_preIVIG",
+      "type": "numeric",
+      "min": -3.0,
+      "max": 25.0,
+      "p01": -1.1,
+      "p99": 12.65,
+      "median": 0.45,
+      "step": 0.1,
+      "core": 1,
+      "transform": "none",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7"
+      ],
+      "description_zh": "IVIG 前冠脉最大 Z 值（Z-score）",
+      "description_en": "Pre-IVIG Max Coronary Z-score (Z-score)"
+    },
+    {
+      "name": "WBC",
+      "type": "numeric",
+      "min": 0.5,
+      "max": 80.0,
+      "p01": 4.73,
+      "p99": 31.02,
+      "median": 13.52,
+      "step": 0.1,
+      "core": 1,
+      "transform": "none",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7"
+      ],
+      "description_zh": "白细胞计数 (WBC)（10⁹/L）",
+      "description_en": "White Blood Cell Count (WBC) (10⁹/L)"
+    },
+    {
+      "name": "IL6_any_first",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 5000.0,
+      "p01": 3.12,
+      "p99": 1145.26,
+      "median": 75.53,
+      "step": 1.0,
+      "core": 0,
+      "transform": "log1p",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7"
+      ],
+      "description_zh": "白细胞介素-6 (IL-6，首次)（pg/mL）",
+      "description_en": "Interleukin-6 (IL-6, first) (pg/mL)"
+    },
+    {
+      "name": "CRP",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 500.0,
+      "p01": 1.07,
+      "p99": 200.0,
+      "median": 76.28,
+      "step": 0.5,
+      "core": 1,
+      "transform": "log1p",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7",
+        "kobayashi",
+        "egami",
+        "sano"
+      ],
+      "description_zh": "C 反应蛋白 (CRP)（mg/L）",
+      "description_en": "C-Reactive Protein (CRP) (mg/L)"
+    },
+    {
+      "name": "path_any_positive",
+      "type": "binary",
+      "min": 0,
+      "max": 1,
+      "median": 0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "lr10",
+        "lr7"
+      ],
+      "description_zh": "任一病原体检测阳性",
+      "description_en": "Any Pathogen Detected"
+    },
+    {
+      "name": "G6PD_any_first",
+      "type": "numeric",
+      "min": 20.0,
+      "max": 10000.0,
+      "p01": 1521.95,
+      "p99": 4516.6,
+      "median": 2484.5,
+      "step": 10.0,
+      "core": 0,
+      "transform": "log1p",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7"
+      ],
+      "description_zh": "G6PD 酶活性（首次）（U/L）",
+      "description_en": "G6PD Activity (first) (U/L)"
+    },
+    {
+      "name": "DBIL",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 200.0,
+      "p01": 0.63,
+      "p99": 57.23,
+      "median": 3.0,
+      "step": 0.1,
+      "core": 1,
+      "transform": "log1p",
+      "models": [
+        "lr10",
+        "lr9",
+        "lr7"
+      ],
+      "description_zh": "直接胆红素 (DBIL)（µmol/L）",
+      "description_en": "Direct Bilirubin (DBIL) (µmol/L)"
+    },
+    {
+      "name": "RDW",
+      "type": "numeric",
+      "min": 9.0,
+      "max": 30.0,
+      "p01": 11.6,
+      "p99": 17.9,
+      "median": 13.3,
+      "step": 0.1,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "lr10",
+        "lr9"
+      ],
+      "description_zh": "红细胞分布宽度 (RDW-CV)（%）",
+      "description_en": "Red Cell Distribution Width (RDW-CV) (%)"
+    },
+    {
+      "name": "EO_pct",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 40.0,
+      "p01": 0.0,
+      "p99": 12.24,
+      "median": 1.8,
+      "step": 0.1,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "lr10",
+        "lr9"
+      ],
+      "description_zh": "嗜酸性粒细胞比例 (EO%)（%）",
+      "description_en": "Eosinophil Percentage (EO%) (%)"
+    },
+    {
+      "name": "PCT_any_first",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 100.0,
+      "p01": 0.25,
+      "p99": 37.18,
+      "median": 0.57,
+      "step": 0.05,
+      "core": 0,
+      "transform": "log1p",
+      "models": [
+        "lr10",
+        "lr9"
+      ],
+      "description_zh": "降钙素原 (PCT，首次)（ng/mL）",
+      "description_en": "Procalcitonin (PCT, first) (ng/mL)"
+    },
+    {
+      "name": "age_m",
+      "type": "numeric",
+      "min": 0.5,
+      "max": 216.0,
+      "p01": 2.21,
+      "p99": 117.83,
+      "median": 25.1,
+      "step": 1.0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi",
+        "egami"
+      ],
+      "description_zh": "年龄（月 / months）",
+      "description_en": "Age (月 / months)"
+    },
+    {
+      "name": "illness_day_ivig",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 30.0,
+      "p01": 3.0,
+      "p99": 16.0,
+      "median": 6.0,
+      "step": 1.0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi",
+        "egami"
+      ],
+      "description_zh": "首剂 IVIG 病程日（天 / day）",
+      "description_en": "Illness Day at Initial IVIG (天 / day)"
+    },
+    {
+      "name": "Na",
+      "type": "numeric",
+      "min": 110.0,
+      "max": 165.0,
+      "p01": 127.82,
+      "p99": 143.26,
+      "median": 137.0,
+      "step": 0.5,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi"
+      ],
+      "description_zh": "血钠 (Na)（mmol/L）",
+      "description_en": "Serum Sodium (Na) (mmol/L)"
+    },
+    {
+      "name": "NEUT_pct",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 100.0,
+      "p01": 23.37,
+      "p99": 92.8,
+      "median": 65.7,
+      "step": 0.5,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi"
+      ],
+      "description_zh": "中性粒细胞比例 (NEUT%)（%）",
+      "description_en": "Neutrophil Percentage (NEUT%) (%)"
+    },
+    {
+      "name": "PLT",
+      "type": "numeric",
+      "min": 10.0,
+      "max": 1500.0,
+      "p01": 134.32,
+      "p99": 881.36,
+      "median": 394.0,
+      "step": 5.0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi",
+        "egami"
+      ],
+      "description_zh": "血小板计数 (PLT)（10⁹/L）",
+      "description_en": "Platelet Count (PLT) (10⁹/L)"
+    },
+    {
+      "name": "AST",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 3000.0,
+      "p01": 14.0,
+      "p99": 300.7,
+      "median": 29.0,
+      "step": 1.0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "kobayashi",
+        "sano"
+      ],
+      "description_zh": "谷草转氨酶 (AST)（U/L）",
+      "description_en": "Aspartate Aminotransferase (AST) (U/L)"
+    },
+    {
+      "name": "ALT",
+      "type": "numeric",
+      "min": 1.0,
+      "max": 3000.0,
+      "p01": 5.3,
+      "p99": 416.49,
+      "median": 29.0,
+      "step": 1.0,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "egami"
+      ],
+      "description_zh": "谷丙转氨酶 (ALT)（U/L）",
+      "description_en": "Alanine Aminotransferase (ALT) (U/L)"
+    },
+    {
+      "name": "TBIL",
+      "type": "numeric",
+      "min": 0.0,
+      "max": 300.0,
+      "p01": 2.96,
+      "p99": 68.47,
+      "median": 8.6,
+      "step": 0.5,
+      "core": 0,
+      "transform": "none",
+      "models": [
+        "sano"
+      ],
+      "description_zh": "总胆红素 (TBIL)（µmol/L）",
+      "description_en": "Total Bilirubin (TBIL) (µmol/L)"
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>模型评估工作台 — 川崎病 IVIG 抵抗临床预测平台（LR10）</title>
+  <link rel="stylesheet" href="../static/style.css?v=20261205">
+  <script src="../static/echarts.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';document.head.appendChild(s);"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../" class="site-title">
+        <span class="title-icon">KD</span>
+        <span data-i18n="brand">川崎病 IVIG 抵抗预测平台</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="../" data-i18n="nav_home">研究总览</a></li>
+          <li><a href="./" class="active" data-i18n="nav_eval">模型评估工作台</a></li>
+          <li><a href="../predict/" data-i18n="nav_predict">临床预测工作台</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang-btn="en" class="active">EN</button>
+        <button type="button" data-lang-btn="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badges">
+              <span class="hero-pill" data-i18n="pill_val">时间验证队列 (2023–2026 · n = 524)</span>
+              <span class="hero-pill" data-i18n="pill_tabs">114 条管线对标 · 9 页签交互评估</span>
+            </div>
+            <h1 data-i18n="hero_title">川崎病 IVIG 抵抗预测模型 · 评估工作台</h1>
+            <p data-i18n="hero_sub">检阅 LR10 主模型与 RF44、Kobayashi / Egami / Sano 经典评分及 113 条机器学习管线的判别力、双口径验证敏感性、校准漂移、临床决策净获益及论文终版图表。</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="../predict/" class="btn-hero-light" data-i18n="cta_predict">进入临床预测工作台</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="wb-cards">
+        <div class="wb-card"><div class="num" id="wb-n-total">1,334</div><div class="label" data-i18n="kpi_n">建模队列 (训练 810 / 验证 524)</div></div>
+        <div class="wb-card"><div class="num" id="wb-pos-rate">12.4%</div><div class="label" data-i18n="kpi_rate">全队列抵抗率 (训练 8.4% / 验证 18.7%)</div></div>
+        <div class="wb-card"><div class="num">0.664</div><div class="label" data-i18n="kpi_cv">LR10 训练集 5×5 嵌套 CV AUC</div></div>
+        <div class="wb-card ok"><div class="num" id="wb-test-auc">0.7353</div><div class="label" data-i18n="kpi_val">LR10 时间验证集 AUC</div></div>
+        <div class="wb-card"><div class="num" id="wb-primary">LR10</div><div class="label" data-i18n="kpi_model">锁定主模型 (10 变量)</div></div>
+        <div class="wb-card"><div class="num" id="wb-ver">1.3</div><div class="label"><span data-i18n="kpi_ver">版本</span> <span id="wb-date"></span></div></div>
+      </div>
+
+      <div class="wb-tabs" id="wbTabs">
+        <button class="wb-tab active" data-tab="models" data-i18n="tab_models">模型对比</button>
+        <button class="wb-tab" data-tab="roc" data-i18n="tab_roc">ROC / PR 曲线</button>
+        <button class="wb-tab" data-tab="cal" data-i18n="tab_cal">校准与时间漂移</button>
+        <button class="wb-tab" data-tab="dca" data-i18n="tab_dca">决策曲线 DCA</button>
+        <button class="wb-tab" data-tab="shap" data-i18n="tab_shap">SHAP 与特征重要性</button>
+        <button class="wb-tab" data-tab="stab" data-i18n="tab_stab">稳定性与 k 敏感性</button>
+        <button class="wb-tab" data-tab="nomo" data-i18n="tab_nomo">列线图与 Firth 回归</button>
+        <button class="wb-tab" data-tab="bench" data-i18n="tab_bench">114 管线与亚组</button>
+        <button class="wb-tab" data-tab="figures" data-i18n="tab_figures">论文图表画廊 (10)</button>
+      </div>
+
+      <!-- Tab 1: Models -->
+      <section class="wb-panel active" id="panel-models">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t1_chart_title">核心模型判别力对比（开发训练集 vs 独立时间验证集 AUC）</span>
+          </div>
+          <div class="wb-block-body"><div id="chart-models-cv" class="wb-chart"></div></div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t1_t3_title">Table 3 · 训练与时间验证集完整性能汇总（含经典评分原始切点）</span>
+          </div>
+          <div class="wb-block-body" id="table-models">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 2: ROC / PR -->
+      <section class="wb-panel" id="panel-roc">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t2_title">ROC 与精准率-召回率（PR）曲线对比</span>
+            <div class="kd-pill-switch" id="rocSplitSwitch">
+              <button type="button" class="active" data-split="test" data-i18n="split_test">时间验证集 (n=524)</button>
+              <button type="button" data-split="train" data-i18n="split_train">开发训练集 (n=810)</button>
+            </div>
+          </div>
+          <div class="wb-block-body">
+            <div class="wb-grid-2">
+              <div><div id="chart-roc" class="wb-chart"></div></div>
+              <div><div id="chart-pr" class="wb-chart"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t2_delong">时间验证集 DeLong 配对检验（LR10 vs 对照模型）</span></div>
+          <div class="wb-block-body" id="table-delong">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Calibration -->
+      <section class="wb-panel" id="panel-cal">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t3_chart_title">10 分位概率校准曲线（横轴聚焦预测概率分布区间 0–0.35）</span>
+            <div class="kd-pill-switch" id="calSplitSwitch">
+              <button type="button" class="active" data-split="main" data-i18n="split_test">时间验证集 (n=524)</button>
+              <button type="button" data-split="train" data-i18n="split_train">开发训练集 (n=810)</button>
+            </div>
+          </div>
+          <div class="wb-block-body"><div id="chart-cal" class="wb-chart"></div></div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t3_metrics">校准量化指标（Brier / CITL / Slope / O:E / ICI / E50 / E90）</span></div>
+          <div class="wb-block-body" id="table-cal-metrics">加载中…</div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t3_upd">跨期校准漂移与 2023 本地截距更新（2024–2026 验证效果）</span>
+          </div>
+          <div class="wb-block-body" id="table-temporal-updating">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 4: DCA -->
+      <section class="wb-panel" id="panel-dca">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t4_chart_title">时间验证集临床决策曲线分析（DCA，阈值概率 0.01–0.50）</span>
+          </div>
+          <div class="wb-block-body"><div id="chart-dca" class="wb-chart"></div></div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t4_nri">重分类增量指标（连续 NRI 与 IDI · 2000 次 Bootstrap 95% CI）</span></div>
+          <div class="wb-block-body" id="table-nri">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 5: SHAP & RF Importance -->
+      <section class="wb-panel" id="panel-shap">
+        <div class="wb-grid-2">
+          <div class="wb-block">
+            <div class="wb-block-header"><span class="wb-block-title" data-i18n="t5_shap">LR10 全局 SHAP 特征重要性（mean |SHAP|）</span></div>
+            <div class="wb-block-body"><div id="chart-shap" class="wb-chart-tall"></div></div>
+          </div>
+          <div class="wb-block">
+            <div class="wb-block-header"><span class="wb-block-title" data-i18n="t5_rf">对照随机森林 RF44 特征重要性（Top 15）</span></div>
+            <div class="wb-block-body"><div id="chart-rf-imp" class="wb-chart-tall"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 6: Stability & k Sensitivity -->
+      <section class="wb-panel" id="panel-stab">
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t6_boot">500 次训练集 Bootstrap-LASSO 变量入选频率（Top 20）</span></div>
+          <div class="wb-block-body"><div id="chart-boot" class="wb-chart-tall"></div></div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t6_ksens">变量个数敏感性分析（k = 3–20：训练 5×5 CV vs 时间验证 AUC）</span></div>
+          <div class="wb-block-body"><div id="chart-ksens" class="wb-chart"></div></div>
+        </div>
+      </section>
+
+      <!-- Tab 7: Nomogram & Firth Regression -->
+      <section class="wb-panel" id="panel-nomo">
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t7_nomo">Table 2 · LR10 单因素与多因素 Firth 惩罚 Logistic 回归系数</span></div>
+          <div class="wb-block-body" id="table-nomo">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 8: 114-Pipeline Pareto, Fixed-10, Subgroups & Pathogen Sensitivity -->
+      <section class="wb-panel" id="panel-bench">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t8_pareto">114 模型复杂度-泛化帕累托前沿（按算法族着色 + 上沿前沿连线）</span>
+          </div>
+          <div class="wb-block-body"><div id="chart-pareto" class="wb-chart-tall"></div></div>
+        </div>
+        <div class="wb-grid-2">
+          <div class="wb-block">
+            <div class="wb-block-header"><span class="wb-block-title" data-i18n="t8_f10">固定 LR10 相同 10 变量换用 12 种分类器对比</span></div>
+            <div class="wb-block-body" id="table-fixed10">加载中…</div>
+          </div>
+          <div class="wb-block">
+            <div class="wb-block-header"><span class="wb-block-title" data-i18n="t8_sub">时间验证集探索性亚组分析（性别、年龄、IVIG 病程日）</span></div>
+            <div class="wb-block-body" id="table-subgroups">加载中…</div>
+          </div>
+        </div>
+        <div class="wb-block">
+          <div class="wb-block-header"><span class="wb-block-title" data-i18n="t8_path">病原体变量敏感性分析（LR10 vs 剔除病原体 LR9 vs 替换为 TBIL）</span></div>
+          <div class="wb-block-body" id="table-pathogen">加载中…</div>
+        </div>
+      </section>
+
+      <!-- Tab 9: Paper Figures Gallery -->
+      <section class="wb-panel" id="panel-figures">
+        <div class="wb-block">
+          <div class="wb-block-header">
+            <span class="wb-block-title" data-i18n="t9_figs">论文终版高清图表画廊（5 张主图 + 5 张补充图）</span>
+            <div class="kd-pill-switch" id="figFilterSwitch">
+              <button type="button" class="active" data-filter="all" data-i18n="fig_all">全部 (10)</button>
+              <button type="button" data-filter="main" data-i18n="fig_main">主图 Fig. 1–5</button>
+              <button type="button" data-filter="supplementary" data-i18n="fig_supp">补充图 Fig. S1–S5</button>
+            </div>
+          </div>
+          <div class="wb-block-body"><div class="fig-grid" id="eval-fig-grid">加载中…</div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="fig-lightbox" id="figLightbox" role="dialog" aria-modal="true">
+    <div class="fig-lightbox-box">
+      <div class="fig-lightbox-head">
+        <h4 id="lbTitle">图表预览</h4>
+        <button type="button" class="fig-lightbox-close" id="lbClose" aria-label="Close">×</button>
+      </div>
+      <div class="fig-lightbox-body"><img id="lbImg" src="" alt="High-res figure"></div>
+      <div class="fig-lightbox-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer_title">儿童川崎病 IVIG 抵抗临床预测模型（LR10）评估工作台</p>
+      <p class="footer-meta">
+        <span data-i18n="footer_contact">所有者 / 联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a></span>
+        · Clinical Prediction Web Portal · Apache ECharts v5 · Research Use Only
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    window.PORTAL_CONFIG = { mode: 'static', dataDir: '../data' };
+    var _LANG = (function() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'zh') { localStorage.setItem('kd_portal_lang_v2', q); return q; }
+      return localStorage.getItem('kd_portal_lang_v2') || 'en';
+    })();
+    var _ACTIVE_TAB = 'models';
+    var _charts = {};
+    var _fetched = {};
+    var _rocSplit = 'test';
+    var _calSplit = 'main';
+    var _figFilter = 'all';
+
+    // Paper-aligned palette: Kobayashi uses slate gray (#475569) so it is clearly separated from RF44 blue (#2563EB)
+    var MODEL_COLORS = {
+      LR10: '#C0392B', RF44: '#2563EB', Kobayashi: '#475569', Egami: '#0D9488', Sano: '#B45309',
+      'Treat All': '#64748B', 'Treat None': '#94A3B8'
+    };
+
+    var FAMILY_COLORS = {
+      'Primary Firth logistic (LR10)': '#C0392B',
+      'Linear / Penalised': '#2563EB',
+      'Tree / Ensemble': '#0D9488',
+      'Boosting': '#D97706',
+      'Kernel / Neural / Other': '#7C3AED'
+    };
+
+    function _mapFamilyGroup(rawFam) {
+      var s = String(rawFam || '').toLowerCase();
+      if (s.indexOf('primary') >= 0 || s.indexOf('lr10') >= 0) return 'Primary Firth logistic (LR10)';
+      if (s.indexOf('boost') >= 0 || s.indexOf('gbm') >= 0 || s.indexOf('xgb') >= 0 || s.indexOf('lgb') >= 0) return 'Boosting';
+      if (s.indexOf('tree') >= 0 || s.indexOf('forest') >= 0 || s.indexOf('rf') >= 0) return 'Tree / Ensemble';
+      if (s.indexOf('linear') >= 0 || s.indexOf('glm') >= 0 || s.indexOf('lasso') >= 0 || s.indexOf('ridge') >= 0 || s.indexOf('enet') >= 0 || s.indexOf('lda') >= 0 || s.indexOf('step') >= 0) return 'Linear / Penalised';
+      return 'Kernel / Neural / Other';
+    }
+
+    var I18N = {
+      zh: {
+        brand: '川崎病 IVIG 抵抗预测平台', nav_home: '研究总览', nav_eval: '模型评估工作台', nav_predict: '临床预测工作台',
+        pill_val: '时间验证队列 (2023–2026 · n = 524)', pill_tabs: '114 条管线对标 · 9 页签交互评估',
+        hero_title: '川崎病 IVIG 抵抗预测模型 · 评估工作台',
+        hero_sub: '检阅 LR10 主模型与 RF44、Kobayashi / Egami / Sano 经典评分及 113 条机器学习管线的判别力、校准漂移、临床决策净获益及论文终版图表。',
+        cta_predict: '进入临床预测工作台',
+        kpi_n: '建模队列 (训练 810 / 验证 524)', kpi_rate: '全队列抵抗率 (训练 8.4% / 验证 18.7%)',
+        kpi_cv: 'LR10 训练集 5×5 嵌套 CV AUC', kpi_val: 'LR10 时间验证集 AUC',
+        kpi_model: '锁定主模型 (10 变量)', kpi_ver: '版本',
+        tab_models: '模型对比', tab_roc: 'ROC / PR 曲线', tab_cal: '校准与时间漂移',
+        tab_dca: '决策曲线 DCA', tab_shap: 'SHAP 与特征重要性', tab_stab: '稳定性与 k 敏感性',
+        tab_nomo: '列线图与 Firth 回归', tab_bench: '114 管线与亚组', tab_figures: '论文图表画廊 (10)',
+        t1_chart_title: '核心模型判别力对比（开发训练集 vs 独立时间验证集 AUC）',
+        t1_t3_title: 'Table 3 · 训练与时间验证集完整性能汇总（含经典评分原始切点）',
+        t2_title: 'ROC 与精准率-召回率（PR）曲线对比', t2_delong: '时间验证集 DeLong 配对检验（LR10 vs 对照模型）',
+        split_test: '时间验证集 (n=524)', split_train: '开发训练集 (n=810)',
+        t3_chart_title: '10 分位概率校准曲线（横轴聚焦预测概率分布区间 0–0.35）',
+        t3_metrics: '校准量化指标（Brier / CITL / Slope / O:E / ICI / E50 / E90）',
+        t3_upd: '跨期校准漂移与 2023 本地截距更新（2024–2026 验证效果）',
+        t4_chart_title: '时间验证集临床决策曲线分析（DCA，阈值概率 0.01–0.50）',
+        t4_nri: '重分类增量指标（连续 NRI 与 IDI · 2000 次 Bootstrap 95% CI）',
+        t5_shap: 'LR10 全局 SHAP 特征重要性（mean |SHAP|）', t5_rf: '对照随机森林 RF44 特征重要性（Top 15）',
+        t6_boot: '500 次训练集 Bootstrap-LASSO 变量入选频率（Top 20）',
+        t6_ksens: '变量个数敏感性分析（k = 3–20：训练 5×5 CV vs 时间验证 AUC）',
+        t7_nomo: 'Table 2 · LR10 单因素与多因素 Firth 惩罚 Logistic 回归系数',
+        t8_pareto: '114 模型复杂度-泛化帕累托前沿（按算法族着色 + 上沿前沿连线）',
+        t8_f10: '固定 LR10 相同 10 变量换用 12 种分类器对比',
+        t8_sub: '时间验证集探索性亚组分析（性别、年龄、IVIG 病程日）',
+        t8_path: '病原体变量敏感性分析（LR10 vs 剔除病原体 LR9 vs 替换为 TBIL）',
+        t9_figs: '论文终版高清图表画廊（5 张主图 + 5 张补充图）',
+        fig_all: '全部 (10)', fig_main: '主图 Fig. 1–5', fig_supp: '补充图 Fig. S1–S5',
+        footer_title: '儿童川崎病 IVIG 抵抗临床预测模型（LR10）评估工作台',
+        footer_contact: '所有者 / 联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>'
+      },
+      en: {
+        brand: 'KD IVIG Resistance Prediction Portal', nav_home: 'Overview', nav_eval: 'Evaluation Workbench', nav_predict: 'Risk Calculator',
+        pill_val: 'Temporal Validation (2023–2026 · n = 524)', pill_tabs: '114-Pipeline Benchmark · 9 Interactive Tabs',
+        hero_title: 'KD IVIG Resistance Model · Evaluation Workbench',
+        hero_sub: 'Inspect discrimination, calibration drift, decision curves, feature attributions, 114-pipeline benchmarking, and all 10 manuscript figures (Fig. 1–5 &amp; Fig. S1–S5).',
+        cta_predict: 'Open Risk Calculator',
+        kpi_n: 'Cohort (Train 810 / Val 524)', kpi_rate: 'Resistance Rate (Train 8.4% / Val 18.7%)',
+        kpi_cv: 'LR10 Train 5×5 Nested CV AUC', kpi_val: 'LR10 Temporal Validation AUC',
+        kpi_model: 'Locked Primary (10 Predictors)', kpi_ver: 'Version',
+        tab_models: 'Model Comparison', tab_roc: 'ROC / PR', tab_cal: 'Calibration & Drift',
+        tab_dca: 'Decision Curve', tab_shap: 'SHAP & Importance', tab_stab: 'Stability & k-Curve',
+        tab_nomo: 'Nomogram & Firth', tab_bench: '114 Pipelines & Subgroups', tab_figures: 'Paper Figures (10)',
+        t1_chart_title: 'Discrimination Comparison (Training Set vs. Temporal Validation AUC)',
+        t1_t3_title: 'Table 3 · Complete Training and Temporal Validation Performance',
+        t2_title: 'ROC and Precision–Recall Curves', t2_delong: 'Temporal Validation DeLong Pairwise Tests (vs LR10)',
+        split_test: 'Temporal Validation (n=524)', split_train: 'Training Set (n=810)',
+        t3_chart_title: 'Decile Calibration Curves (X-Axis Focused on Predicted Risk Range 0–0.35)',
+        t3_metrics: 'Calibration Summary Metrics (Brier / CITL / Slope / O:E / ICI / E50 / E90)',
+        t3_upd: 'Temporal Drift & 2023 Local Intercept Updating (2024–2026 Evaluation)',
+        t4_chart_title: 'Decision Curve Analysis in Temporal Validation (Thresholds 0.01–0.50)',
+        t4_nri: 'Continuous NRI and IDI vs Published Scores (2,000-Bootstrap 95% CI)',
+        t5_shap: 'LR10 Global SHAP Feature Importance (mean |SHAP|)', t5_rf: 'Comparator RF44 Feature Importance (Top 15)',
+        t6_boot: '500-Resample Training Bootstrap-LASSO Selection Frequency (Top 20)',
+        t6_ksens: 'Predictor-Count Sensitivity (k = 3–20: Train 5×5 CV vs Temporal Validation AUC)',
+        t7_nomo: 'Table 2 · Univariable and Multivariable Firth Logistic Regression',
+        t8_pareto: '114-Model Complexity–Generalisation Pareto Frontier (Coloured by Family)',
+        t8_f10: '12 Classifiers Using Identical Fixed LR10 Predictors',
+        t8_sub: 'Exploratory Subgroup Analyses in Temporal Validation',
+        t8_path: 'Pathogen Predictor Sensitivity (LR10 vs LR9 vs TBIL Replacement)',
+        t9_figs: 'Final Manuscript Figure Gallery (5 Main + 5 Supplementary)',
+        fig_all: 'All (10)', fig_main: 'Main Fig. 1–5', fig_supp: 'Supp. Fig. S1–S5',
+        footer_title: 'Kawasaki Disease IVIG Resistance Evaluation Workbench (LR10)',
+        footer_contact: 'Contact / Owner: <a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>'
+      }
+    };
+
+    function _t(zh, en) { return _LANG === 'en' ? en : zh; }
+    function _fmt(v, d) { d = d == null ? 3 : d; return (v == null || Number.isNaN(+v)) ? '—' : (+v).toFixed(d); }
+    function _pct(v, d) { d = d == null ? 1 : d; return (v == null || Number.isNaN(+v)) ? '—' : (+v * 100).toFixed(d) + '%'; }
+    function _fmtP(p) { return (p == null || Number.isNaN(+p)) ? '—' : (+p < 0.001 ? '<0.001' : (+p).toFixed(3)); }
+    function _mkChart(id) {
+      var el = document.getElementById(id);
+      if (!el || typeof echarts === 'undefined') return null;
+      if (_charts[id]) _charts[id].dispose();
+      var c = echarts.init(el, null, { renderer: 'canvas' });
+      _charts[id] = c;
+      return c;
+    }
+    function _fetch(name) {
+      if (_fetched[name]) return Promise.resolve(_fetched[name]);
+      return fetch(window.PORTAL_CONFIG.dataDir + '/' + name + '.json').then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(j) { _fetched[name] = j; return j; });
+    }
+
+    function _initHeader() {
+      _fetch('manifest').then(function(d) {
+        document.getElementById('wb-primary').textContent = (d.primary_model || 'LR10').toUpperCase();
+        document.getElementById('wb-ver').textContent = (d.version || '1.1').split('-')[0];
+        document.getElementById('wb-date').textContent = d.created_at ? ('(' + d.created_at + ')') : '';
+      }).catch(function() {});
+      _fetch('cohort').then(function(d) {
+        if (d.n_modeling) document.getElementById('wb-n-total').textContent = d.n_modeling.toLocaleString();
+        if (d.event_rate) document.getElementById('wb-pos-rate').textContent = (d.event_rate * 100).toFixed(1) + '%';
+      }).catch(function() {});
+      _fetch('models').then(function(d) {
+        if (d.best_test && d.best_test.auc) document.getElementById('wb-test-auc').textContent = (+d.best_test.auc).toFixed(4);
+      }).catch(function() {});
+    }
+
+    function _initModels() {
+      _fetch('models').then(function(d) {
+        var list = d.models || [];
+        var names = list.map(function(m) { return m.model; });
+        var c = _mkChart('chart-models-cv');
+        if (c) {
+          var l1 = _t('训练集表观 AUC (2018–2022)', 'Train Apparent AUC (2018–2022)');
+          var l2 = _t('时间验证集 AUC (2023–2026)', 'Temporal Validation AUC (2023–2026)');
+          c.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+            legend: { data: [l1, l2], top: 4 },
+            grid: { left: 56, right: 20, top: 44, bottom: 34 },
+            xAxis: { type: 'category', data: names },
+            yAxis: { type: 'value', min: 0.50, max: 0.85, name: 'AUC' },
+            series: [
+              { name: l1, type: 'bar', data: list.map(function(m) { return m.train_auc; }), barMaxWidth: 32, itemStyle: { color: '#64748B', borderRadius: [4,4,0,0] }, label: { show: true, position: 'top', formatter: function(p) { return (+p.value).toFixed(3); }, fontSize: 10.5 } },
+              { name: l2, type: 'bar', data: list.map(function(m) { return m.test_auc; }), barMaxWidth: 32, itemStyle: { color: '#C0392B', borderRadius: [4,4,0,0] }, label: { show: true, position: 'top', formatter: function(p) { return (+p.value).toFixed(3); }, fontSize: 10.5, fontWeight: 'bold' } }
+            ]
+          });
+        }
+
+        // Full Table 3
+        var rows = d.full_table3 || [];
+        var h = '<table class="wb-table"><thead><tr><th>' + _t('队列', 'Cohort') + '</th><th>' + _t('模型', 'Model') + '</th><th class="num">AUC (95% CI)</th><th class="num">Brier</th><th class="num">O/E</th><th class="num">' + _t('阈值', 'Cut-off') + '</th><th class="num">' + _t('灵敏度', 'Sens.') + '</th><th class="num">' + _t('特异度', 'Spec.') + '</th><th class="num">PPV</th><th class="num">NPV</th><th class="num">DeLong P</th></tr></thead><tbody>';
+        rows.forEach(function(r) {
+          var subLbl = r.subset === 'train' ? _t('训练集 (810)', 'Train (810)') : _t('验证集 (524)', 'Val. (524)');
+          var pSig = r.P_vs_A != null && r.P_vs_A < 0.05;
+          h += '<tr class="' + (r.Model === 'LR10' ? 'primary' : '') + '"><td>' + subLbl + '</td><td>' + r.Model + '</td>' +
+            '<td class="num">' + _fmt(r.AUC, 3) + ' (' + _fmt(r.CI_low, 3) + '–' + _fmt(r.CI_high, 3) + ')</td>' +
+            '<td class="num">' + _fmt(r.Brier, 3) + '</td><td class="num">' + _fmt(r.OE, 2) + '</td>' +
+            '<td class="num">' + (r.Threshold_label || _fmt(r.Threshold, 3)) + '</td>' +
+            '<td class="num">' + _pct(r.Sensitivity) + '</td><td class="num">' + _pct(r.Specificity) + '</td>' +
+            '<td class="num">' + _pct(r.PPV) + '</td><td class="num">' + _pct(r.NPV) + '</td>' +
+            '<td class="num' + (pSig ? ' sig' : '') + '">' + _fmtP(r.P_vs_A) + '</td></tr>';
+        });
+        document.getElementById('table-models').innerHTML = h + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-models').innerHTML = e.message; });
+    }
+
+    function _renderROC() {
+      _fetch('roc').then(function(d) {
+        var byM = _rocSplit === 'train' ? (d.train_pr_roc_by_model || {}) : (d.pr_roc_by_model || {});
+        var rocS = [], prS = [];
+        Object.keys(byM).forEach(function(name) {
+          var m = byM[name];
+          var col = MODEL_COLORS[name] || '#475569';
+          var w = name === 'LR10' ? 2.8 : 1.7;
+          rocS.push({ name: name + ' (' + _fmt(m.auc, 3) + ')', type: 'line', showSymbol: false, lineStyle: { width: w, color: col }, itemStyle: { color: col }, data: m.fpr.map(function(x, i) { return [x, m.tpr[i]]; }) });
+          prS.push({ name: name + ' (AP ' + _fmt(m.pr_auc, 3) + ')', type: 'line', showSymbol: false, lineStyle: { width: w, color: col }, itemStyle: { color: col }, data: m.recall.map(function(x, i) { return [x, m.precision[i]]; }) });
+        });
+        rocS.push({ name: _t('参考线', 'Chance'), type: 'line', showSymbol: false, data: [[0,0],[1,1]], lineStyle: { type: 'dashed', color: '#94A3B8', width: 1.2 }, itemStyle: { color: '#94A3B8' } });
+        var basePrev = _rocSplit === 'train' ? 0.084 : 0.187;
+        prS.push({ name: _t('基线抵抗率 ', 'Baseline ') + (basePrev * 100).toFixed(1) + '%', type: 'line', showSymbol: false, data: [[0, basePrev],[1, basePrev]], lineStyle: { type: 'dashed', color: '#94A3B8', width: 1.2 }, itemStyle: { color: '#94A3B8' } });
+        var tag = _rocSplit === 'train' ? _t('开发训练集', 'Training Set') : _t('时间验证集', 'Temporal Validation');
+        var c1 = _mkChart('chart-roc');
+        if (c1) c1.setOption({ title: { text: tag + ' ROC', left: 'center', textStyle: { fontSize: 13 } }, tooltip: { trigger: 'axis' }, legend: { bottom: 0, textStyle: { fontSize: 11 } }, grid: { left: 52, right: 18, top: 36, bottom: 82 }, xAxis: { type: 'value', name: _t('1 - 特异度 (FPR)', '1 - Specificity (FPR)'), nameLocation: 'middle', nameGap: 24, min: 0, max: 1 }, yAxis: { type: 'value', name: _t('灵敏度 (TPR)', 'Sensitivity (TPR)'), min: 0, max: 1 }, series: rocS });
+        var c2 = _mkChart('chart-pr');
+        if (c2) c2.setOption({ title: { text: tag + ' PR (AP)', left: 'center', textStyle: { fontSize: 13 } }, tooltip: { trigger: 'axis' }, legend: { bottom: 0, textStyle: { fontSize: 11 } }, grid: { left: 52, right: 18, top: 36, bottom: 82 }, xAxis: { type: 'value', name: _t('召回率 (Recall)', 'Recall'), nameLocation: 'middle', nameGap: 24, min: 0, max: 1 }, yAxis: { type: 'value', name: _t('精准率 (Precision)', 'Precision'), min: 0, max: 1 }, series: prS });
+
+        var pairs = d.delong_pairs || [];
+        var h = '<table class="wb-table"><thead><tr><th>' + _t('主模型', 'Primary') + '</th><th>' + _t('对照模型', 'Comparator') + '</th><th class="num">LR10 AUC</th><th class="num">' + _t('对照 AUC', 'Comp. AUC') + '</th><th class="num">ΔAUC</th><th class="num">DeLong z</th><th class="num">P</th><th>' + _t('统计学解读', 'Interpretation') + '</th></tr></thead><tbody>';
+        pairs.forEach(function(p) {
+          var sig = p.p < 0.05;
+          h += '<tr><td><b>' + p.model_a + '</b></td><td>' + p.model_b + '</td><td class="num">' + _fmt(p.auc_a, 4) + '</td><td class="num">' + _fmt(p.auc_b, 4) + '</td><td class="num">' + (p.delta_auc >= 0 ? '+' : '') + _fmt(p.delta_auc, 4) + '</td><td class="num">' + _fmt(p.z, 2) + '</td><td class="num' + (sig ? ' sig' : '') + '">' + _fmtP(p.p) + '</td><td>' + (sig ? _t('时间验证集差异有统计学意义', 'Statistically significant in temporal validation') : _t('差异无统计学意义（判别力相当）', 'No statistically significant difference')) + '</td></tr>';
+        });
+        document.getElementById('table-delong').innerHTML = h + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-delong').innerHTML = e.message; });
+    }
+
+    function _renderCal() {
+      _fetch('calibration').then(function(d) {
+        var raw = d.by_model || {};
+        var series = [];
+        var h = '<table class="wb-table"><thead><tr><th>' + _t('模型', 'Model') + '</th><th class="num">Brier</th><th class="num">CITL</th><th class="num">Slope</th><th class="num">O/E</th><th class="num">ICI</th><th class="num">E50</th><th class="num">E90</th></tr></thead><tbody>';
+        Object.keys(raw).forEach(function(name) {
+          var m = raw[name][_calSplit] || raw[name].main;
+          if (!m) return;
+          var col = MODEL_COLORS[name] || '#475569';
+          series.push({ name: name, type: 'line', smooth: 0.25, symbolSize: 6, lineStyle: { width: name === 'LR10' ? 2.8 : 1.7, color: col }, itemStyle: { color: col }, data: (m.bins || []).map(function(b) { return [b.mean_pred, b.obs_rate]; }) });
+          h += '<tr class="' + (name === 'LR10' ? 'primary' : '') + '"><td>' + name + '</td><td class="num">' + _fmt(m.brier_score, 4) + '</td><td class="num">' + (m.citl >= 0 ? '+' : '') + _fmt(m.citl, 3) + '</td><td class="num">' + _fmt(m.slope, 3) + '</td><td class="num">' + _fmt(m.oe_ratio, 2) + '</td><td class="num">' + _fmt(m.ICI, 4) + '</td><td class="num">' + _fmt(m.E50, 4) + '</td><td class="num">' + _fmt(m.E90, 4) + '</td></tr>';
+        });
+        // Tight X-axis (0–0.35) so predicted curves fill the canvas cleanly; explicit underestimation note on validation
+        var xMax = _calSplit === 'main' ? 0.35 : 0.40;
+        var yMax = _calSplit === 'main' ? 0.65 : 0.45;
+        var diagTop = Math.min(xMax, yMax);
+        series.push({ name: _t('理想校准线 (y = x)', 'Ideal (y = x)'), type: 'line', showSymbol: false, data: [[0,0],[diagTop, diagTop]], lineStyle: { type: 'dashed', color: '#94A3B8' }, itemStyle: { color: '#94A3B8' } });
+        var graphicNote = _calSplit === 'main' ? [{
+          type: 'text', left: 74, top: 54,
+          style: {
+            text: _t('曲线位于理想线上方：2023–2026 基线抵抗率上升至 18.7%，原版绝对概率偏低估 (O/E = 2.43)', 'Curves above diagonal: incidence rose to 18.7%, causing risk underestimation (O/E = 2.43)'),
+            fill: '#9A3412', fontSize: 11, fontWeight: 600, backgroundColor: '#FFF7ED', padding: [4, 8], borderRadius: 4
+          }
+        }] : [];
+        var c = _mkChart('chart-cal');
+        if (c) c.setOption({
+          tooltip: { trigger: 'axis' }, legend: { top: 2 }, graphic: graphicNote,
+          grid: { left: 68, right: 24, top: 44, bottom: 44 },
+          xAxis: { type: 'value', name: _t('平均预测概率 (聚焦 0–' + xMax + ')', 'Mean Predicted Probability (0–' + xMax + ')'), nameLocation: 'middle', nameGap: 24, min: 0, max: xMax },
+          yAxis: { type: 'value', name: _t('实际观测抵抗率', 'Observed Resistance Rate'), nameLocation: 'middle', nameGap: 48, min: 0, max: yMax },
+          series: series
+        });
+        document.getElementById('table-cal-metrics').innerHTML = h + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-cal-metrics').innerHTML = e.message; });
+
+      _fetch('benchmark').then(function(b) {
+        var rows = b.temporal_updating || [];
+        var h = '<table class="wb-table"><thead><tr><th>' + _t('校准更新策略 (评价队列 2024–2026)', 'Updating Strategy (2024–2026 Eval.)') + '</th><th>' + _t('2023 年更新参数', '2023 Update') + '</th><th class="num">AUC (95% CI)</th><th class="num">O/E</th><th class="num">CITL</th><th class="num">Slope</th><th class="num">Brier</th></tr></thead><tbody>';
+        rows.forEach(function(r) {
+          var isUpd = String(r.Model).indexOf('Intercept') >= 0;
+          h += '<tr class="' + (isUpd ? 'primary' : '') + '"><td>' + r.Model + '</td><td>' + r['Update estimated in 2023'] + '</td><td class="num">' + r['AUC (95% CI)'] + '</td><td class="num">' + _fmt(r['O/E'], 2) + '</td><td class="num">' + _fmt(r['Calibration-in-the-large'], 2) + '</td><td class="num">' + _fmt(r['Calibration slope'], 2) + '</td><td class="num">' + _fmt(r['Brier score'], 3) + '</td></tr>';
+        });
+        document.getElementById('table-temporal-updating').innerHTML = h + '</tbody></table><p class="wb-footnote">' + _t(
+          '注：仅利用 2023 年单年数据估计截距偏移 +1.05，即将 2024–2026 年 O/E 由 2.61 修正至 1.16（Brier 由 0.151 降至 0.136），而重估计斜率未带来额外获益。',
+          'Note: Updating only the intercept (+1.05 from 2023 data) restored 2024–2026 O/E from 2.61 to 1.16 (Brier 0.151 to 0.136), whereas re-estimating slope did not improve calibration.'
+        ) + '</p>';
+      }).catch(function() {});
+    }
+
+    function _initDCA() {
+      _fetch('dca').then(function(d) {
+        var raw = d.by_model || {};
+        var series = [];
+        Object.keys(raw).forEach(function(name) {
+          var pts = ((raw[name].dca && raw[name].dca.thresholds) || []).map(function(t) { return [t.threshold, t.net_benefit]; });
+          var col = MODEL_COLORS[name] || '#475569';
+          var isRef = name === 'Treat All' || name === 'Treat None';
+          var disp = name === 'Treat All' ? _t('全部干预 (Treat All)', 'Treat All') : (name === 'Treat None' ? _t('均不干预 (Treat None)', 'Treat None') : name);
+          series.push({ name: disp, type: 'line', smooth: 0.15, showSymbol: false, lineStyle: { width: name === 'LR10' ? 3 : (isRef ? 1.4 : 1.8), type: isRef ? 'dashed' : 'solid', color: col }, itemStyle: { color: col }, data: pts });
+        });
+        var c = _mkChart('chart-dca');
+        if (c) c.setOption({ tooltip: { trigger: 'axis' }, legend: { top: 2 }, grid: { left: 64, right: 24, top: 44, bottom: 42 }, xAxis: { type: 'value', name: _t('阈值概率 τ', 'Threshold Probability τ'), nameLocation: 'middle', nameGap: 24, min: 0.01, max: 0.50 }, yAxis: { type: 'value', name: _t('净获益 (Net Benefit)', 'Net Benefit'), min: -0.05, max: 0.18 }, series: series });
+
+        var nri = d.reclassification_vs_scores || [];
+        var h = '<table class="wb-table"><thead><tr><th>' + _t('对照评分 (LR10 vs)', 'Comparator (LR10 vs)') + '</th><th class="num">' + _t('连续 NRI (95% CI)', 'Continuous NRI (95% CI)') + '</th><th class="num">IDI (95% CI)</th><th class="num">DeLong P</th></tr></thead><tbody>';
+        nri.forEach(function(r) {
+          h += '<tr><td><b>' + r.comparator + '</b></td><td class="num sig">' + (r.continuous_NRI >= 0 ? '+' : '') + _fmt(r.continuous_NRI, 3) + ' (' + _fmt(r.NRI_CI_low, 3) + ' – ' + _fmt(r.NRI_CI_high, 3) + ')</td><td class="num sig">' + (r.IDI >= 0 ? '+' : '') + _fmt(r.IDI, 3) + ' (' + _fmt(r.IDI_CI_low, 3) + ' – ' + _fmt(r.IDI_CI_high, 3) + ')</td><td class="num' + (r.delong_p_vs_A < 0.05 ? ' sig' : '') + '">' + _fmtP(r.delong_p_vs_A) + '</td></tr>';
+        });
+        document.getElementById('table-nri').innerHTML = h + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-nri').innerHTML = e.message; });
+    }
+
+    function _initSHAP() {
+      _fetch('importance').then(function(d) {
+        var shapRows = ((d.shap_global && d.shap_global.LR10) || []).slice().reverse();
+        var c1 = _mkChart('chart-shap');
+        if (c1 && shapRows.length) {
+          c1.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+            grid: { left: 16, right: 44, top: 18, bottom: 44, containLabel: true },
+            xAxis: { type: 'value', name: 'mean |SHAP| (log-odds)', nameLocation: 'middle', nameGap: 26 },
+            yAxis: { type: 'category', data: shapRows.map(function(r) { return _LANG === 'en' ? r.label_en : r.label_zh; }) },
+            series: [{ type: 'bar', data: shapRows.map(function(r) { return { value: r.mean_abs_shap, itemStyle: { color: '#C0392B', borderRadius: [0,4,4,0] } }; }), label: { show: true, position: 'right', formatter: function(p) { return (+p.value).toFixed(3); } } }]
+          });
+        }
+        var rfRows = ((d.rf && d.rf.top_features) || []).slice(0, 15).reverse();
+        var c2 = _mkChart('chart-rf-imp');
+        if (c2 && rfRows.length) {
+          c2.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+            grid: { left: 16, right: 44, top: 18, bottom: 44, containLabel: true },
+            xAxis: { type: 'value', name: _t('RF44 重要性', 'RF44 Importance'), nameLocation: 'middle', nameGap: 26 },
+            yAxis: { type: 'category', data: rfRows.map(function(r) { return _LANG === 'en' ? r.label_en : r.label_zh; }) },
+            series: [{ type: 'bar', data: rfRows.map(function(r) { return { value: r.importance, itemStyle: { color: '#2563EB', borderRadius: [0,4,4,0] } }; }), label: { show: true, position: 'right', formatter: function(p) { return (+p.value).toFixed(3); } } }]
+          });
+        }
+      }).catch(function() {});
+    }
+
+    function _initStab() {
+      _fetch('importance').then(function(d) {
+        var rows = (d.bootstrap_lasso_stability || []).slice(0, 20).reverse();
+        var c = _mkChart('chart-boot');
+        if (c && rows.length) {
+          c.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function(ps) { var p = ps[0]; return p.name + '<br/>' + _t('入选频率：', 'Selection freq: ') + '<b>' + (p.value * 100).toFixed(1) + '%</b>'; } },
+            grid: { left: 16, right: 56, top: 18, bottom: 44, containLabel: true },
+            xAxis: { type: 'value', min: 0, max: 0.85, name: _t('500× Bootstrap 入选频率', '500× Bootstrap Frequency'), nameLocation: 'middle', nameGap: 26, axisLabel: { formatter: function(v) { return (v * 100).toFixed(0) + '%'; } } },
+            yAxis: { type: 'category', data: rows.map(function(r) { return _LANG === 'en' ? r.label_en : r.label_zh; }) },
+            series: [{ type: 'bar', data: rows.map(function(r) { return { value: r.frequency, itemStyle: { color: r.in_lr10 ? '#C0392B' : '#94A3B8', borderRadius: [0,4,4,0] } }; }), label: { show: true, position: 'right', formatter: function(p) { return (p.value * 100).toFixed(1) + '%'; }, fontSize: 11 } }]
+          });
+        }
+      }).catch(function() {});
+
+      _fetch('benchmark').then(function(b) {
+        var ks = b.k_sensitivity || [];
+        var c2 = _mkChart('chart-ksens');
+        if (c2 && ks.length) {
+          var s1 = _t('训练集 5×5 CV AUC', 'Train 5×5 CV AUC');
+          var s2 = _t('时间验证集 AUC (2023–2026)', 'Temporal Validation AUC (2023–2026)');
+          c2.setOption({
+            tooltip: { trigger: 'axis' },
+            legend: { data: [s1, s2], top: 4 },
+            grid: { left: 56, right: 24, top: 42, bottom: 42 },
+            xAxis: { type: 'category', name: _t('纳入预测变量数 (k)', 'Number of Predictors (k)'), nameLocation: 'middle', nameGap: 24, data: ks.map(function(r) { return r.k; }) },
+            yAxis: { type: 'value', min: 0.62, max: 0.80, name: 'AUC' },
+            series: [
+              { name: s1, type: 'line', symbolSize: 7, itemStyle: { color: '#2563EB' }, data: ks.map(function(r) { return r.CV_AUC; }) },
+              { name: s2, type: 'line', symbolSize: 8, lineStyle: { width: 2.6, color: '#C0392B' }, itemStyle: { color: '#C0392B' }, data: ks.map(function(r) { return r.test_AUC; }), markLine: { symbol: 'none', lineStyle: { type: 'dashed', color: '#C0392B' }, data: [{ xAxis: '10', label: { formatter: _t('预设 k = 10', 'Prespecified k = 10') } }] } }
+            ]
+          });
+        }
+      }).catch(function() {});
+    }
+
+    function _initNomo() {
+      _fetch('nomogram').then(function(d) {
+        var rows = d.table2_firth_regression || [];
+        var zhMap = {};
+        (d.features || []).forEach(function(f, i) { zhMap[f] = (d.labels_zh || [])[i] || f; });
+        var h = '<p style="margin-bottom:12px;font-size:.84rem;color:var(--color-text-secondary)"><b>' + _t('锁定 Firth Logistic 方程', 'Locked Firth Logistic Equation') + '</b>：<code>logit(p) = ' + _fmt(d.intercept_raw, 4) + ' + Σ β_raw × transform(x)</code>（' + _t('IL-6、CRP、PCT、G6PD、DBIL 取 log(1+x)', 'log(1+x) applied to IL-6, CRP, PCT, G6PD, DBIL') + '）</p>' +
+          '<table class="wb-table"><thead><tr><th>' + _t('预测变量', 'Predictor') + '</th><th>' + _t('尺度 / 单位', 'Scale / Unit') + '</th><th class="num">' + _t('单因素 OR (95% CI)', 'Univariable OR (95% CI)') + '</th><th class="num">' + _t('单因素 P', 'Univ. P') + '</th><th class="num">β (raw)</th><th class="num">' + _t('多因素 OR (95% CI)', 'Adjusted OR (95% CI)') + '</th><th class="num">' + _t('多因素 P', 'Adj. P') + '</th></tr></thead><tbody>';
+        rows.forEach(function(r) {
+          var isInt = r.variable === '(Intercept)';
+          var nm = isInt ? _t('截距项 (Intercept)', 'Intercept') : (_LANG === 'en' ? r.Predictor : ((zhMap[r.variable] || r.Predictor) + '<br><small style="color:#64748b">' + r.Predictor + '</small>'));
+          var uni = isInt ? '—' : _fmt(r.Univariable_OR, 2) + ' (' + _fmt(r.Univariable_CI_low, 2) + '–' + _fmt(r.Univariable_CI_high, 2) + ')';
+          var adj = isInt ? '—' : _fmt(r.Adjusted_OR, 2) + ' (' + _fmt(r.Adjusted_CI_low, 2) + '–' + _fmt(r.Adjusted_CI_high, 2) + ')';
+          var sig = !isInt && r.Adjusted_P != null && r.Adjusted_P < 0.05;
+          h += '<tr class="' + (isInt ? 'primary' : '') + '"><td>' + nm + '</td><td>' + (r.Scale || '') + (r.Unit ? ' (' + r.Unit + ')' : '') + '</td><td class="num">' + uni + '</td><td class="num">' + _fmtP(r.Univariable_P) + '</td><td class="num">' + _fmt(r.Adjusted_raw_beta, 4) + '</td><td class="num">' + adj + '</td><td class="num' + (sig ? ' sig' : '') + '">' + _fmtP(r.Adjusted_P) + '</td></tr>';
+        });
+        document.getElementById('table-nomo').innerHTML = h + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-nomo').innerHTML = e.message; });
+    }
+
+    function _initBench() {
+      _fetch('benchmark').then(function(b) {
+        var ml = b.ml_114_pipelines || [];
+        var byFam = {};
+        ml.forEach(function(r) {
+          var fam = _mapFamilyGroup(r.family);
+          if (!byFam[fam]) byFam[fam] = [];
+          byFam[fam].push({ value: [r.NFeatures, r.val_auc], name: r.Model, family: r.family, nested: r.nested_cv, drop: r.drop });
+        });
+
+        var famNamesZh = {
+          'Primary Firth logistic (LR10)': 'LR10 主模型 (Firth)',
+          'Linear / Penalised': '线性 / 惩罚回归族',
+          'Tree / Ensemble': '随机森林 / 树集成族',
+          'Boosting': '梯度提升族 (Boosting)',
+          'Kernel / Neural / Other': '核方法 / 神经网络 / 其他'
+        };
+        var series = [];
+        // Pareto upper frontier line
+        var frontierPts = (b.pareto_frontier || []).map(function(r) { return [r.NFeatures, r.val_auc]; });
+        if (frontierPts.length) {
+          series.push({
+            name: _t('帕累托上沿前沿线', 'Pareto Upper Frontier'),
+            type: 'line', step: 'end', showSymbol: false, z: 2,
+            lineStyle: { color: '#C0392B', width: 1.8, type: 'dashed' },
+            itemStyle: { color: '#C0392B' },
+            data: frontierPts
+          });
+        }
+        Object.keys(FAMILY_COLORS).forEach(function(fam) {
+          if (!byFam[fam] || !byFam[fam].length) return;
+          var isLR = fam === 'Primary Firth logistic (LR10)';
+          series.push({
+            name: _LANG === 'en' ? fam : famNamesZh[fam],
+            type: 'scatter',
+            symbol: isLR ? 'diamond' : 'circle',
+            symbolSize: isLR ? 17 : 8.5,
+            z: isLR ? 10 : 5,
+            itemStyle: { color: FAMILY_COLORS[fam], opacity: isLR ? 1 : 0.72, borderColor: '#fff', borderWidth: isLR ? 2 : 0.7 },
+            label: isLR ? { show: true, position: 'right', formatter: 'LR10 (k=10, AUC 0.735)', color: '#C0392B', fontWeight: 'bold' } : { show: false },
+            data: byFam[fam]
+          });
+        });
+
+        var c = _mkChart('chart-pareto');
+        if (c && ml.length) {
+          c.setOption({
+            tooltip: { trigger: 'item', formatter: function(p) { var d = p.data; if (!d || !d.name) return ''; return '<b>' + d.name + '</b><br/>' + _t('算法族：', 'Family: ') + d.family + '<br/>' + _t('变量数 k：', 'Predictors k: ') + d.value[0] + '<br/>' + _t('时间验证集 AUC：', 'Val. AUC: ') + '<b>' + (+d.value[1]).toFixed(4) + '</b><br/>' + _t('嵌套 5×5 CV：', 'Nested 5×5 CV: ') + _fmt(d.nested, 4) + '<br/>' + _t('训练→验证落差：', 'Train→Val drop: ') + (d.drop >= 0 ? '+' : '') + _fmt(d.drop, 3); } },
+            legend: { top: 2, textStyle: { fontSize: 11 } },
+            grid: { left: 68, right: 24, top: 52, bottom: 44 },
+            xAxis: { type: 'value', name: _t('模型纳入预测变量数 (k)', 'Number of Predictors (k)'), nameLocation: 'middle', nameGap: 26, min: 0, max: 46 },
+            yAxis: { type: 'value', name: _t('时间验证集 AUC', 'Temporal Validation AUC'), nameLocation: 'middle', nameGap: 48, min: 0.58, max: 0.76 },
+            series: series
+          });
+        }
+
+        // Fixed-10 12 classifiers (exact lowercase keys!)
+        var f10 = b.fixed10_classifiers || [];
+        var h1 = '<table class="wb-table"><thead><tr><th>' + _t('分类器（固定 10 变量）', 'Classifier (Fixed 10 vars)') + '</th><th class="num">5×5 CV AUC</th><th class="num">' + _t('验证集 AUC (95% CI)', 'Val. AUC (95% CI)') + '</th><th class="num">Brier</th></tr></thead><tbody>';
+        f10.forEach(function(r) {
+          var isLR = String(r.classifier).indexOf('LR') >= 0 || String(r.classifier).indexOf('Firth') >= 0;
+          h1 += '<tr class="' + (isLR ? 'primary' : '') + '"><td>' + r.classifier + '</td><td class="num">' + _fmt(r.cv_auc, 4) + ' ± ' + _fmt(r.cv_se, 3) + '</td><td class="num">' + _fmt(r.test_auc, 4) + ' (' + _fmt(r.test_lo, 3) + '–' + _fmt(r.test_hi, 3) + ')</td><td class="num">' + _fmt(r.brier, 4) + '</td></tr>';
+        });
+        document.getElementById('table-fixed10').innerHTML = h1 + '</tbody></table>';
+
+        // Subgroups
+        var sg = b.subgroups_test || [];
+        var h2 = '<table class="wb-table"><thead><tr><th>' + _t('验证集亚组', 'Subgroup') + '</th><th class="num">n</th><th class="num">' + _t('抵抗数 (%)', 'Events (%)') + '</th><th class="num">LR10 AUC</th><th class="num">Kobayashi AUC</th><th class="num">DeLong P</th></tr></thead><tbody>';
+        sg.forEach(function(r) {
+          h2 += '<tr class="' + (r.Subgroup === 'All' ? 'primary' : '') + '"><td>' + r.Subgroup + '</td><td class="num">' + r.n + '</td><td class="num">' + r['IVIG-resistant, n (%)'] + '</td><td class="num">' + r['LR10 AUC (95% CI)'] + '</td><td class="num">' + r['Kobayashi AUC (95% CI)'] + '</td><td class="num' + (r['P (DeLong)'] < 0.05 ? ' sig' : '') + '">' + _fmtP(r['P (DeLong)']) + '</td></tr>';
+        });
+        document.getElementById('table-subgroups').innerHTML = h2 + '</tbody></table>';
+
+        // Pathogen sensitivity
+        var ps = (b.pathogen_sensitivity || []).filter(function(r) { return r.test_AUC != null; });
+        var h3 = '<table class="wb-table"><thead><tr><th>' + _t('敏感性模型 / 亚群', 'Model / Subset') + '</th><th class="num">k</th><th class="num">5×5 CV AUC</th><th class="num">' + _t('验证集 AUC (95% CI)', 'Val. AUC (95% CI)') + '</th><th class="num">vs LR10 P</th><th class="num">Brier</th></tr></thead><tbody>';
+        ps.forEach(function(r) {
+          var ci = (r.test_CI_low != null && r.test_CI_high != null) ? (' (' + _fmt(r.test_CI_low, 3) + '–' + _fmt(r.test_CI_high, 3) + ')') : '';
+          h3 += '<tr class="' + (String(r.Model).indexOf('primary)') >= 0 ? 'primary' : '') + '"><td>' + r.Model + '</td><td class="num">' + (r.k != null ? r.k : '—') + '</td><td class="num">' + _fmt(r.CV_AUC, 4) + '</td><td class="num">' + _fmt(r.test_AUC, 4) + ci + '</td><td class="num">' + _fmtP(r.P_vs_LR10) + '</td><td class="num">' + _fmt(r.Brier, 4) + '</td></tr>';
+        });
+        document.getElementById('table-pathogen').innerHTML = h3 + '</tbody></table>';
+      }).catch(function(e) { document.getElementById('table-subgroups').innerHTML = e.message; });
+    }
+
+    function _renderFigures() {
+      _fetch('figures_manifest').then(function(d) {
+        var figs = (d.figures || []).filter(function(f) { return _figFilter === 'all' || f.type === _figFilter; });
+        var html = '';
+        figs.forEach(function(f) {
+          var title = _LANG === 'en' ? f.title_en : f.title_zh;
+          var desc = _LANG === 'en' ? f.desc_en : f.desc_zh;
+          var src = '../static/figures/' + f.stem + '.png?v=20261204';
+          var tagCls = f.type === 'main' ? 'main' : 'supp';
+          var tagTxt = f.type === 'main' ? _t('论文主图', 'Main Figure') : _t('论文补充图', 'Supplementary');
+          html += '<div class="fig-card" data-src="' + src + '" data-title="' + title + '" data-cap="' + desc + '">' +
+            '<div class="fig-thumb"><img src="' + src + '" alt="' + f.id + '" loading="lazy"></div>' +
+            '<div class="fig-meta"><span class="fig-tag ' + tagCls + '">' + tagTxt + '</span>' +
+            '<div class="fig-title">' + title + '</div><p class="fig-desc">' + desc + '</p></div></div>';
+        });
+        var grid = document.getElementById('eval-fig-grid');
+        grid.innerHTML = html;
+        grid.querySelectorAll('.fig-card').forEach(function(card) {
+          card.addEventListener('click', function() {
+            document.getElementById('lbImg').src = card.dataset.src;
+            document.getElementById('lbTitle').textContent = card.dataset.title || '';
+            document.getElementById('lbCap').textContent = card.dataset.cap || '';
+            document.getElementById('figLightbox').classList.add('open');
+          });
+        });
+      }).catch(function(e) { document.getElementById('eval-fig-grid').innerHTML = e.message; });
+    }
+
+    var _tabInits = {
+      models: _initModels, roc: _renderROC, cal: _renderCal, dca: _initDCA,
+      shap: _initSHAP, stab: _initStab, nomo: _initNomo, bench: _initBench, figures: _renderFigures
+    };
+
+    function _activateTab(tab, forceRender) {
+      if (!_tabInits[tab]) tab = 'models';
+      _ACTIVE_TAB = tab;
+      document.querySelectorAll('.wb-tab').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tab); });
+      document.querySelectorAll('.wb-panel').forEach(function(p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
+      if (forceRender || !_fetched['_tab_' + tab]) {
+        _fetched['_tab_' + tab] = true;
+        _tabInits[tab]();
+      } else {
+        setTimeout(function() { Object.values(_charts).forEach(function(c) { if (c) c.resize(); }); }, 40);
+      }
+    }
+
+    function _applyLang(lang) {
+      _LANG = lang;
+      localStorage.setItem('kd_portal_lang_v2', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.title = lang === 'en' ? 'Evaluation Workbench — KD IVIG Resistance Portal (LR10)' : '模型评估工作台 — 川崎病 IVIG 抵抗临床预测平台（LR10）';
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b) { b.classList.toggle('active', b.dataset.langBtn === lang); });
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.dataset.i18n;
+        if (dict[k] != null) el.innerHTML = dict[k];
+      });
+      // Reset rendered tab flags so every tab re-renders in the new language
+      Object.keys(_tabInits).forEach(function(k) { delete _fetched['_tab_' + k]; });
+      _activateTab(_ACTIVE_TAB, true);
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target.dataset && e.target.dataset.langBtn) { _applyLang(e.target.dataset.langBtn); return; }
+      if (e.target.classList.contains('wb-tab')) { _activateTab(e.target.dataset.tab, false); return; }
+      if (e.target.closest && e.target.closest('#rocSplitSwitch button')) {
+        var b = e.target.closest('#rocSplitSwitch button');
+        _rocSplit = b.dataset.split;
+        document.querySelectorAll('#rocSplitSwitch button').forEach(function(x) { x.classList.toggle('active', x === b); });
+        _renderROC();
+      }
+      if (e.target.closest && e.target.closest('#calSplitSwitch button')) {
+        var b2 = e.target.closest('#calSplitSwitch button');
+        _calSplit = b2.dataset.split;
+        document.querySelectorAll('#calSplitSwitch button').forEach(function(x) { x.classList.toggle('active', x === b2); });
+        _renderCal();
+      }
+      if (e.target.closest && e.target.closest('#figFilterSwitch button')) {
+        var b3 = e.target.closest('#figFilterSwitch button');
+        _figFilter = b3.dataset.filter;
+        document.querySelectorAll('#figFilterSwitch button').forEach(function(x) { x.classList.toggle('active', x === b3); });
+        _renderFigures();
+      }
+    });
+
+    document.getElementById('lbClose').addEventListener('click', function() { document.getElementById('figLightbox').classList.remove('open'); });
+    document.getElementById('figLightbox').addEventListener('click', function(e) { if (e.target.id === 'figLightbox') e.target.classList.remove('open'); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('figLightbox').classList.remove('open'); });
+    document.querySelector('.nav-toggle').addEventListener('click', function() { document.querySelector('.site-nav').classList.toggle('active'); });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      _initHeader();
+      var initTab = new URLSearchParams(window.location.search).get('tab') || 'models';
+      _ACTIVE_TAB = _tabInits[initTab] ? initTab : 'models';
+      _applyLang(_LANG);
+      window.addEventListener('resize', function() { Object.values(_charts).forEach(function(c) { if (c) c.resize(); }); });
+    });
+  </script>
+</body>
+</html>

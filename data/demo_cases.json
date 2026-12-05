@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "low_risk",
+      "tier": "low",
+      "name_zh": "虚拟低危病例",
+      "name_en": "Synthetic Low-Risk Case",
+      "summary_zh": "合成教学示例：冠脉正常、轻度炎症、血钠与肝酶正常、第 6 天用药、未检出病原（无真实患者数据）",
+      "summary_en": "Synthetic teaching profile: normal coronary Z-score, mild CRP/IL-6, normal Na/AST/ALT, IVIG day 6, pathogen negative.",
+      "features": {
+        "baseline_maxZ_preIVIG": 0.2,
+        "WBC": 18.5,
+        "IL6_any_first": 25.0,
+        "CRP": 30.0,
+        "path_any_positive": 0,
+        "G6PD_any_first": 2700.0,
+        "DBIL": 2.0,
+        "RDW": 12.6,
+        "EO_pct": 4.2,
+        "PCT_any_first": 0.25,
+        "age_m": 36,
+        "illness_day_ivig": 6,
+        "Na": 138.0,
+        "NEUT_pct": 62.0,
+        "PLT": 420.0,
+        "AST": 28.0,
+        "ALT": 22.0,
+        "TBIL": 7.5
+      }
+    },
+    {
+      "id": "borderline_risk",
+      "tier": "mid",
+      "name_zh": "虚拟临界风险病例",
+      "name_en": "Synthetic Borderline Case",
+      "summary_zh": "合成教学示例：冠脉轻度扩张、CRP 与 IL-6 中度升高、轻度低钠与转氨酶升高、合并病原阳性（无真实患者数据）",
+      "summary_en": "Synthetic teaching profile: mild coronary dilatation, moderate CRP/IL-6, borderline Na/AST, pathogen positive.",
+      "features": {
+        "baseline_maxZ_preIVIG": 2.1,
+        "WBC": 12.0,
+        "IL6_any_first": 110.0,
+        "CRP": 95.0,
+        "path_any_positive": 1,
+        "G6PD_any_first": 2450.0,
+        "DBIL": 4.5,
+        "RDW": 13.6,
+        "EO_pct": 1.8,
+        "PCT_any_first": 1.1,
+        "age_m": 18,
+        "illness_day_ivig": 5,
+        "Na": 133.0,
+        "NEUT_pct": 76.0,
+        "PLT": 310.0,
+        "AST": 75.0,
+        "ALT": 85.0,
+        "TBIL": 12.0
+      }
+    },
+    {
+      "id": "high_risk",
+      "tier": "high",
+      "name_zh": "虚拟高危病例",
+      "name_en": "Synthetic High-Risk Case",
+      "summary_zh": "合成教学示例：冠脉明显扩张、高炎症与胆红素升高、低钠/高转氨酶/高粒细胞、第 4 天用药、合并病原阳性（无真实患者数据）",
+      "summary_en": "Synthetic teaching profile: marked coronary dilatation, severe CRP/IL-6/DBIL elevation, hyponatraemia, AST/ALT spike, IVIG day 4.",
+      "features": {
+        "baseline_maxZ_preIVIG": 4.5,
+        "WBC": 7.8,
+        "IL6_any_first": 420.0,
+        "CRP": 185.0,
+        "path_any_positive": 1,
+        "G6PD_any_first": 1850.0,
+        "DBIL": 18.0,
+        "RDW": 14.8,
+        "EO_pct": 0.3,
+        "PCT_any_first": 4.5,
+        "age_m": 9,
+        "illness_day_ivig": 4,
+        "Na": 131.0,
+        "NEUT_pct": 85.0,
+        "PLT": 240.0,
+        "AST": 215.0,
+        "ALT": 160.0,
+        "TBIL": 34.0
+      }
+    }
+  ]
+}

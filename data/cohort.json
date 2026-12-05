@@ -1,0 +1,84 @@
+{
+  "n_modeling": 1334,
+  "n_pos": 166,
+  "event_rate": 0.1244,
+  "train": {
+    "n": 810,
+    "events": 68,
+    "rate": 0.084,
+    "years": "2018–2022"
+  },
+  "test": {
+    "n": 524,
+    "events": 98,
+    "rate": 0.187,
+    "years": "2023–2026"
+  },
+  "n_candidate_predictors": 44,
+  "n_locked_predictors": 10,
+  "yearly": [
+    {
+      "year": 2018,
+      "split": "train",
+      "n": 67,
+      "events": 6,
+      "rate": 0.0896
+    },
+    {
+      "year": 2019,
+      "split": "train",
+      "n": 36,
+      "events": 1,
+      "rate": 0.0278
+    },
+    {
+      "year": 2020,
+      "split": "train",
+      "n": 201,
+      "events": 12,
+      "rate": 0.0597
+    },
+    {
+      "year": 2021,
+      "split": "train",
+      "n": 301,
+      "events": 36,
+      "rate": 0.1196
+    },
+    {
+      "year": 2022,
+      "split": "train",
+      "n": 205,
+      "events": 13,
+      "rate": 0.0634
+    },
+    {
+      "year": 2023,
+      "split": "test",
+      "n": 192,
+      "events": 38,
+      "rate": 0.1979
+    },
+    {
+      "year": 2024,
+      "split": "test",
+      "n": 163,
+      "events": 25,
+      "rate": 0.1534
+    },
+    {
+      "year": 2025,
+      "split": "test",
+      "n": 153,
+      "events": 29,
+      "rate": 0.1895
+    },
+    {
+      "year": 2026,
+      "split": "test",
+      "n": 16,
+      "events": 6,
+      "rate": 0.375
+    }
+  ]
+}

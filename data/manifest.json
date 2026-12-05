@@ -1,0 +1,116 @@
+{
+  "version": "1.3-1334",
+  "created_at": "2026-12-05",
+  "contact_email": "chenjiyu1994@hotmail.com",
+  "portal_url": "https://clin-ml.github.io/kd/",
+  "study": {
+    "title_zh": "透明 Logistic 回归匹敌 113 条机器学习管线预测儿童川崎病 IVIG 抵抗：模型开发、时间验证与校准更新",
+    "title_en": "Transparent logistic regression matches 113 machine-learning pipelines for predicting intravenous immunoglobulin resistance in children with Kawasaki disease: development, temporal validation, and calibration updating",
+    "cohort_period": "2018-09-30 to 2026-02-07",
+    "train_n": 810,
+    "train_events": 68,
+    "test_n": 524,
+    "test_events": 98,
+    "total_n": 1334,
+    "total_events": 166
+  },
+  "primary_model": "lr10",
+  "default_threshold": 0.129251,
+  "temporal_updating_intercept_shift": 1.05,
+  "max_allowed_missing_inputs": 1,
+  "core_required_features": [
+    "baseline_maxZ_preIVIG",
+    "WBC",
+    "CRP",
+    "DBIL"
+  ],
+  "models": [
+    "lr10",
+    "lr9",
+    "lr7",
+    "kobayashi",
+    "egami",
+    "sano"
+  ],
+  "evaluation_models": [
+    "LR10",
+    "RF44",
+    "Kobayashi",
+    "Egami",
+    "Sano"
+  ],
+  "skewed_log1p_features": [
+    "IL6_any_first",
+    "CRP",
+    "PCT_any_first",
+    "G6PD_any_first",
+    "DBIL"
+  ],
+  "threshold_presets": [
+    {
+      "id": "high_sens",
+      "label_zh": "高敏感筛查档 (τ=0.035)",
+      "label_en": "High-Sensitivity (τ=0.035)",
+      "threshold": 0.0352,
+      "note_zh": "训练集敏感度 ≥90%；验证集实测敏感度 80.6%、特异度 42.2%、标记高危 62.0%",
+      "note_en": "Train sensitivity ≥90%; validation sensitivity 80.6%, specificity 42.2%, flagged 62.0%",
+      "test_metrics": {
+        "tp": 79,
+        "tn": 180,
+        "fp": 246,
+        "fn": 19,
+        "flagged_n": 325,
+        "flagged_pct": 62.0,
+        "sensitivity": 0.8061,
+        "specificity": 0.4225,
+        "ppv": 0.2431,
+        "npv": 0.9045,
+        "accuracy": 0.4943
+      }
+    },
+    {
+      "id": "youden",
+      "label_zh": "主推荐平衡档 (τ=0.129)",
+      "label_en": "Primary Youden (τ=0.129)",
+      "threshold": 0.1293,
+      "note_zh": "锁定训练集 Youden 阈值；验证集实测敏感度 49.0%、特异度 90.6%、PPV 54.5%、标记 16.8%",
+      "note_en": "Locked train Youden cut-off; validation sensitivity 49.0%, specificity 90.6%, PPV 54.5%, flagged 16.8%",
+      "test_metrics": {
+        "tp": 48,
+        "tn": 386,
+        "fp": 40,
+        "fn": 50,
+        "flagged_n": 88,
+        "flagged_pct": 16.8,
+        "sensitivity": 0.4898,
+        "specificity": 0.9061,
+        "ppv": 0.5455,
+        "npv": 0.8853,
+        "accuracy": 0.8282
+      }
+    },
+    {
+      "id": "high_spec",
+      "label_zh": "高特异预警档 (τ=0.250)",
+      "label_en": "High-Specificity (τ=0.250)",
+      "threshold": 0.25,
+      "note_zh": "极高危精准预警；验证集实测敏感度 17.3%、特异度 98.1%、PPV 68.0%、标记 4.8%",
+      "note_en": "High-risk enrichment; validation sensitivity 17.3%, specificity 98.1%, PPV 68.0%, flagged 4.8%",
+      "test_metrics": {
+        "tp": 17,
+        "tn": 418,
+        "fp": 8,
+        "fn": 81,
+        "flagged_n": 25,
+        "flagged_pct": 4.8,
+        "sensitivity": 0.1735,
+        "specificity": 0.9812,
+        "ppv": 0.68,
+        "npv": 0.8377,
+        "accuracy": 0.8302
+      }
+    }
+  ],
+  "disclaimer_zh": "本平台与模型仅供医学科研验证与学术交流参考，不可替代执业医师的临床诊断与治疗决策。",
+  "disclaimer_en": "This portal and model are intended for medical research and academic peer review only and must not replace clinical judgement."
+}

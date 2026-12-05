@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>临床预测工作台 — 川崎病 IVIG 抵抗临床预测平台（LR10）</title>
+  <link rel="stylesheet" href="../static/style.css?v=20261205">
+  <script src="../static/echarts.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';document.head.appendChild(s);"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../" class="site-title">
+        <span class="title-icon">KD</span>
+        <span data-i18n="brand">川崎病 IVIG 抵抗预测平台</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="../" data-i18n="nav_home">研究总览</a></li>
+          <li><a href="../eval/" data-i18n="nav_eval">模型评估工作台</a></li>
+          <li><a href="./" class="active" data-i18n="nav_predict">临床预测工作台</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang-btn="en" class="active">EN</button>
+        <button type="button" data-lang-btn="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badges">
+              <span class="hero-pill" data-i18n="pill_1">主模型 LR10 · 次要模型 LR9 / LR7 · 日本经典评分</span>
+              <span class="hero-pill" data-i18n="pill_2">队列分布定位图 · 个体局部归因</span>
+              <span class="hero-pill" data-i18n="pill_3">超范围外推预警 · 缺失防护</span>
+            </div>
+            <h1 data-i18n="hero_title">川崎病 IVIG 抵抗 · 多模型临床风险预测工作台</h1>
+            <p data-i18n="hero_sub">支持主模型 LR10、次要敏感性模型（LR9 无病原体 / LR7 精简版）、日本经典参考评分（Kobayashi / Egami / Sano）单模型计算与全模型并排对比（仅供医学科研验证与学术评审参考）。</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="../eval/" class="btn-hero-ghost" data-i18n="cta_eval">查看模型评估表现</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pw-toolbar-card">
+        <div class="pw-controls">
+          <div class="pw-ctrl-group">
+            <label for="model-sel" data-i18n="lbl_model">选择模型</label>
+            <select id="model-sel" onchange="_onModelChanged()"></select>
+          </div>
+
+          <div class="pw-threshold-row" id="thr-ctl-wrap">
+            <label for="threshold-range" data-i18n="lbl_thr">判定阈值 τ</label>
+            <input type="range" id="threshold-range" min="0.02" max="0.60" step="0.0001" value="0.1293" oninput="_setThreshold(this.value, null)">
+            <span class="pw-threshold-val" id="threshold-val">0.1293</span>
+          </div>
+        </div>
+
+        <div class="pw-divider"></div>
+
+        <div class="pw-sub-row">
+          <div class="pw-preset-bar" id="pw-preset-bar">
+            <span style="font-weight:700;color:var(--color-text);" data-i18n="lbl_preset">LR10 临床筛查档位：</span>
+          </div>
+          <div class="pw-quick" id="pw-demo-bar">
+            <span style="font-weight:700;color:var(--color-text);" data-i18n="lbl_demo">虚拟教学病例：</span>
+          </div>
+        </div>
+        <div class="kd-preset-meta" id="preset-meta-line"></div>
+      </section>
+
+      <div class="pw-sample-banner" id="sample-banner">
+        <div class="pw-banner-grid" id="sample-banner-content"></div>
+      </div>
+
+      <div class="pw-layout" id="pw-layout">
+        <div class="pw-panel">
+          <div class="kd-guard-alert info" id="form-guard-hint" style="margin-bottom:14px;"></div>
+          <div id="pw-form"><div class="pw-empty-hint" data-i18n="loading">正在加载输入特征 Schema…</div></div>
+          <div class="pw-actions">
+            <button type="button" class="btn btn-primary" id="predict-btn" onclick="_doPredict()" data-i18n="btn_predict">计算抵抗风险</button>
+            <button type="button" class="btn btn-secondary" onclick="_clearForm(false)" data-i18n="btn_reset">重置表单</button>
+          </div>
+          <div class="pw-imputed" id="imputed-notice"></div>
+        </div>
+
+        <div class="pw-panel pw-result-sticky" id="pw-results">
+          <div class="pw-empty-hint" data-i18n="empty_result">
+            填写当前所选模型所需的首剂 IVIG 前指标（或点击上方「虚拟教学病例」载入合成示例）后，点击「计算抵抗风险」查看队列分布定位与特征归因。
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer_title">儿童川崎病 IVIG 抵抗临床预测模型（LR10）在线预测工作台</p>
+      <p class="footer-meta">
+        <span data-i18n="footer_contact">联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a></span>
+        · Clinical Prediction Web Portal · Apache ECharts v5 · Research Use Only
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    window.PORTAL_CONFIG = { mode: 'static', dataDir: '../data' };
+    var _LANG = (function() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'zh') { localStorage.setItem('kd_portal_lang_v2', q); return q; }
+      return localStorage.getItem('kd_portal_lang_v2') || 'en';
+    })();
+
+    var _MANIFEST = {};
+    var _LABELS = null;
+    var _SCHEMA_MAP = {};
+    var _WEIGHTS = null;
+    var _DEMOS = [];
+    var _LIVE_VALUES = {};
+    var _IMPUTED_SET = new Set();
+    var _SELECTED_MODEL = 'lr10';
+    var _CURRENT_THRESHOLD = 0.1293;
+    var _ACTIVE_PRESET_ID = 'youden';
+    var _ACTIVE_DEMO = null;
+    var _HAS_PREDICTED = false;
+    var _DIST_CHART = null;
+    var _DRIVER_CHART = null;
+
+    var MODEL_ORDER = ['lr10', 'lr9', 'lr7', 'kobayashi', 'egami', 'sano'];
+    var MODEL_SHORT = {
+      lr10: 'LR10', lr9: 'LR9', lr7: 'LR7',
+      kobayashi: 'Kobayashi', egami: 'Egami', sano: 'Sano'
+    };
+
+    var I18N = {
+      zh: {
+        brand: '川崎病 IVIG 抵抗预测平台', nav_home: '研究总览', nav_eval: '模型评估工作台', nav_predict: '临床预测工作台',
+        pill_1: '主模型 LR10 · 次要模型 LR9 / LR7 · 日本经典评分',
+        pill_2: '队列分布定位图 · 个体局部归因', pill_3: '超范围外推预警 · 缺失防护',
+        hero_title: '川崎病 IVIG 抵抗 · 多模型临床风险预测工作台',
+        hero_sub: '支持主模型 LR10、次要敏感性模型（LR9 无病原体 / LR7 精简版）、日本经典参考评分（Kobayashi / Egami / Sano）单模型计算与全模型并排对比（仅供医学科研验证与学术评审参考）。',
+        cta_eval: '查看模型评估表现', lbl_model: '选择模型', lbl_thr: '判定阈值 τ',
+        lbl_preset: 'LR10 临床筛查档位：', lbl_demo: '虚拟教学病例：',
+        loading: '正在加载输入特征 Schema…', btn_predict: '计算抵抗风险', btn_reset: '重置表单',
+        empty_result: '填写当前所选模型所需的首剂 IVIG 前指标（或点击上方「虚拟教学病例」载入合成示例）后，点击「计算抵抗风险」查看队列分布定位与特征归因。',
+        footer_title: '儿童川崎病 IVIG 抵抗临床预测模型（LR10）在线预测工作台',
+        footer_contact: '所有者 / 联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>'
+      },
+      en: {
+        brand: 'KD IVIG Resistance Prediction Portal', nav_home: 'Overview', nav_eval: 'Evaluation Workbench', nav_predict: 'Risk Calculator',
+        pill_1: 'Primary LR10 · Secondary LR9 / LR7 · Japanese Reference Scores',
+        pill_2: 'Cohort Risk Distribution Plot · Local Attribution', pill_3: 'Out-of-Range & Missingness Guardrails',
+        hero_title: 'KD IVIG Resistance · Multi-Model Clinical Risk Calculator',
+        hero_sub: 'Compute individual resistance risk using locked primary LR10, secondary sensitivity models (pathogen-free LR9, parsimonious LR7), classic Japanese scores (Kobayashi, Egami, Sano), or side-by-side 6-model comparison.',
+        cta_eval: 'Open Evaluation Workbench', lbl_model: 'Model', lbl_thr: 'Decision Threshold τ',
+        lbl_preset: 'LR10 Screening Tiers:', lbl_demo: 'Synthetic Teaching Cases:',
+        loading: 'Loading predictor schema…', btn_predict: 'Calculate Risk', btn_reset: 'Reset Form',
+        empty_result: 'Enter pre-IVIG predictors required for the active model (or load a synthetic teaching case above) and click "Calculate Risk" to view cohort risk placement and feature attributions.',
+        footer_title: 'Kawasaki Disease IVIG Resistance Risk Calculator (LR10)',
+        footer_contact: 'Contact / Owner: <a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>'
+      }
+    };
+
+    function _t(zh, en) { return _LANG === 'en' ? en : zh; }
+    function _featLabel(f) { return _LANG === 'en' ? (f.label_en || f.name) : (f.label_zh || f.name); }
+    function _labelByName(fname) {
+      var list = (_LABELS && _LABELS.features) || [];
+      for (var i = 0; i < list.length; i++) if (list[i].name === fname) return _featLabel(list[i]);
+      return fname;
+    }
+
+    function _fetchJson(name) {
+      return fetch(window.PORTAL_CONFIG.dataDir + '/' + name + '.json').then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' (' + name + ')');
+        return r.json();
+      });
+    }
+
+    function _init() {
+      Promise.all([
+        _fetchJson('manifest'),
+        _fetchJson('feature-labels'),
+        _fetchJson('schema'),
+        _fetchJson('model_weights'),
+        _fetchJson('demo_cases').catch(function() { return { cases: [] }; })
+      ]).then(function(res) {
+        _MANIFEST = res[0] || {};
+        _LABELS = res[1] || { features: [] };
+        var schema = res[2] || { features: [] };
+        _WEIGHTS = res[3] || { models: {} };
+        _DEMOS = (res[4] && res[4].cases) || [];
+
+        (schema.features || []).forEach(function(f) { _SCHEMA_MAP[f.name] = f; });
+        _CURRENT_THRESHOLD = +(_MANIFEST.default_threshold || 0.1293);
+        document.getElementById('threshold-range').value = _CURRENT_THRESHOLD;
+        document.getElementById('threshold-val').textContent = _CURRENT_THRESHOLD.toFixed(4);
+        _applyLang(_LANG);
+      }).catch(function(e) {
+        document.getElementById('pw-form').innerHTML = '<div class="kd-guard-alert err">' + e.message + '</div>';
+      });
+    }
+
+    function _populateModelSelect() {
+      var sel = document.getElementById('model-sel');
+      sel.innerHTML = '';
+      var models = _MANIFEST.models || MODEL_ORDER;
+      models.forEach(function(m) {
+        var spec = _WEIGHTS && _WEIGHTS.models && _WEIGHTS.models[m];
+        if (!spec) return;
+        var opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = _LANG === 'en' ? spec.label_en : spec.label_zh;
+        if (m === _SELECTED_MODEL) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      var allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = _t('全部 6 个模型并排对比（主模型 + 次要模型 + 日本经典评分）', 'Compare All 6 Models Side-by-Side (Primary + Secondary + Japanese Scores)');
+      if (_SELECTED_MODEL === 'all') allOpt.selected = true;
+      sel.appendChild(allOpt);
+    }
+
+    function _onModelChanged() {
+      _syncDomToLiveValues();
+      _SELECTED_MODEL = document.getElementById('model-sel').value || 'lr10';
+      var isLR10 = _SELECTED_MODEL === 'lr10';
+      var isAll = _SELECTED_MODEL === 'all';
+      var layoutEl = document.getElementById('pw-layout');
+      if (layoutEl) layoutEl.classList.toggle('wide-compare', isAll);
+      document.getElementById('pw-preset-bar').style.display = isLR10 ? 'flex' : 'none';
+      document.getElementById('thr-ctl-wrap').style.display = isAll ? 'none' : 'inline-flex';
+      if (!isAll && _WEIGHTS && _WEIGHTS.models[_SELECTED_MODEL]) {
+        _CURRENT_THRESHOLD = +_WEIGHTS.models[_SELECTED_MODEL].default_threshold;
+        _ACTIVE_PRESET_ID = isLR10 ? 'youden' : null;
+        document.getElementById('threshold-range').value = _CURRENT_THRESHOLD;
+        document.getElementById('threshold-val').textContent = _CURRENT_THRESHOLD.toFixed(4);
+      }
+      _renderPresets();
+      _updateFormGuardHint();
+      _buildForm();
+      if (_HAS_PREDICTED) _doPredict();
+    }
+
+    function _renderPresets() {
+      var bar = document.getElementById('pw-preset-bar');
+      var titleSpan = bar.querySelector('span');
+      bar.innerHTML = '';
+      bar.appendChild(titleSpan);
+      bar.style.display = _SELECTED_MODEL === 'lr10' ? 'flex' : 'none';
+      (_MANIFEST.threshold_presets || []).forEach(function(p) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pw-preset-btn' + (p.id === _ACTIVE_PRESET_ID ? ' active' : '');
+        btn.dataset.presetId = p.id;
+        btn.textContent = _LANG === 'en' ? p.label_en : p.label_zh;
+        btn.onclick = function() { _setThreshold(p.threshold, p.id); };
+        bar.appendChild(btn);
+      });
+      _updatePresetMeta();
+    }
+
+    function _updatePresetMeta() {
+      var el = document.getElementById('preset-meta-line');
+      if (_SELECTED_MODEL === 'all') {
+        el.textContent = _t(
+          '全模型对比模式：使用各模型在训练集锁定的默认阈值并行计算（LR10 0.129 / LR9 0.117 / LR7 0.103 / Kobayashi ≥4 / Egami ≥3 / Sano ≥2）。',
+          'All-models mode: evaluates all 6 models simultaneously at their respective locked cut-offs (LR10 0.129, LR9 0.117, LR7 0.103, Kobayashi ≥4, Egami ≥3, Sano ≥2).'
+        );
+        return;
+      }
+      if (_SELECTED_MODEL === 'lr10') {
+        var hit = (_MANIFEST.threshold_presets || []).filter(function(p) { return p.id === _ACTIVE_PRESET_ID; })[0];
+        if (hit) { el.textContent = _LANG === 'en' ? hit.note_en : hit.note_zh; return; }
+        el.textContent = _t('当前使用自定义阈值 τ = ' + _CURRENT_THRESHOLD.toFixed(4) + '（锁定论文主阈值为 0.1293）。', 'Custom threshold τ = ' + _CURRENT_THRESHOLD.toFixed(4) + ' (locked primary cut-off: 0.1293).');
+        return;
+      }
+      var spec = _WEIGHTS && _WEIGHTS.models && _WEIGHTS.models[_SELECTED_MODEL];
+      if (spec) {
+        el.textContent = (_LANG === 'en' ? spec.note_en : spec.note_zh) +
+          '  |  ' + _t('时间验证集 AUC：', 'Val. AUC: ') + spec.val_auc.toFixed(4) +
+          ' (' + spec.val_ci[0].toFixed(3) + '–' + spec.val_ci[1].toFixed(3) + ')';
+      }
+    }
+
+    function _updateFormGuardHint() {
+      var el = document.getElementById('form-guard-hint');
+      if (_SELECTED_MODEL === 'kobayashi' || _SELECTED_MODEL === 'egami' || _SELECTED_MODEL === 'sano') {
+        el.innerHTML = _t(
+          '输入要求：日本经典参考评分按原始临床二分类计分规则逐项累加，当前模型的全部计分项均须完整填写；超出合理生理边界将阻止计算。',
+          'Input guardrails: Published Japanese reference scores require all scoring items to be entered; values outside plausible physiological bounds are blocked.'
+        );
+      } else if (_SELECTED_MODEL === 'all') {
+        el.innerHTML = _t(
+          '全模型对比输入说明：需填写 18 项指标（含 LR10 的 10 项指标与日本经典评分 8 项补充指标，CRP 共用）；建议点击上方「虚拟教学病例」一键体验全部 6 个模型并排对比。',
+          'All-models mode uses 18 predictors (10 LR10 variables + 8 additional Japanese score inputs, sharing CRP). Use a synthetic teaching case above for one-click 6-model comparison.'
+        );
+      } else {
+        el.innerHTML = _t(
+          '输入要求：标有 <span class="kd-req-star">*</span> 的核心指标（冠脉最大 Z 值、WBC、CRP、DBIL）为必填项；其余指标最多允许空缺 1 项（按训练集常数填补），缺失 ≥2 项或超出合理生理边界时系统将阻止计算；超出训练集 1%–99% 分布将触发外推预警。',
+          'Input guardrails: Core predictors marked <span class="kd-req-star">*</span> (Coronary Z-score, WBC, CRP, DBIL) are required. At most 1 optional predictor may be blank; missing ≥2 inputs or out-of-bounds physiological values block calculation; values outside train 1st–99th percentiles trigger an extrapolation warning.'
+        );
+      }
+    }
+
+    function _renderDemos() {
+      var bar = document.getElementById('pw-demo-bar');
+      var titleSpan = bar.querySelector('span');
+      bar.innerHTML = '';
+      bar.appendChild(titleSpan);
+      _DEMOS.forEach(function(c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pw-demo-btn';
+        btn.innerHTML = '<span class="risk-dot ' + (c.tier || 'low') + '"></span>' + (_LANG === 'en' ? c.name_en : c.name_zh);
+        btn.onclick = function() {
+          _ACTIVE_DEMO = c;
+          _LIVE_VALUES = Object.assign({}, c.features || {});
+          _applyLiveValuesToDom();
+          _renderDemoBanner();
+          _doPredict();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function _renderDemoBanner() {
+      var b = document.getElementById('sample-banner');
+      if (!_ACTIVE_DEMO) { b.classList.remove('show'); return; }
+      document.getElementById('sample-banner-content').innerHTML =
+        '<div><strong>' + _t('已载入合成教学病例：', 'Loaded synthetic case: ') + '</strong>' + (_LANG === 'en' ? _ACTIVE_DEMO.name_en : _ACTIVE_DEMO.name_zh) + '</div>' +
+        '<div style="color:var(--color-text-secondary)">' + (_LANG === 'en' ? _ACTIVE_DEMO.summary_en : _ACTIVE_DEMO.summary_zh) + '</div>';
+      b.classList.add('show');
+    }
+
+    function _syncDomToLiveValues() {
+      document.querySelectorAll('[data-feat]').forEach(function(el) {
+        if (el.value === '') delete _LIVE_VALUES[el.dataset.feat];
+        else _LIVE_VALUES[el.dataset.feat] = +el.value;
+      });
+    }
+
+    function _validateFieldEl(el) {
+      var fname = el.dataset.feat;
+      var sc = _SCHEMA_MAP[fname];
+      var warnEl = document.getElementById('warn-' + fname);
+      el.classList.remove('out-of-range', 'hard-invalid');
+      el.classList.toggle('has-val', el.value !== '');
+      if (warnEl) { warnEl.className = 'kd-field-warn'; warnEl.textContent = ''; }
+      if (!sc || sc.type !== 'numeric' || el.value === '') return;
+      var v = +el.value;
+      if (Number.isNaN(v)) return;
+      if ((sc.min != null && v < sc.min) || (sc.max != null && v > sc.max)) {
+        el.classList.add('hard-invalid');
+        if (warnEl) {
+          warnEl.className = 'kd-field-warn show err';
+          warnEl.textContent = _t('超出合理生理范围 [' + sc.min + ', ' + sc.max + ']', 'Outside bounds [' + sc.min + ', ' + sc.max + ']');
+        }
+      } else if ((sc.p01 != null && v < sc.p01) || (sc.p99 != null && v > sc.p99)) {
+        el.classList.add('out-of-range');
+        if (warnEl) {
+          warnEl.className = 'kd-field-warn show';
+          warnEl.textContent = _t('超出训练 1%–99% [' + sc.p01 + ', ' + sc.p99 + ']（外推）', 'Outside train 1–99% [' + sc.p01 + ', ' + sc.p99 + ']');
+        }
+      }
+    }
+
+    function _applyLiveValuesToDom() {
+      document.querySelectorAll('[data-feat]').forEach(function(el) {
+        var v = _LIVE_VALUES[el.dataset.feat];
+        el.value = (v !== undefined && v !== null) ? v : '';
+        _validateFieldEl(el);
+      });
+    }
+
+    function _setThreshold(v, presetId) {
+      _CURRENT_THRESHOLD = +v;
+      _ACTIVE_PRESET_ID = presetId || null;
+      document.getElementById('threshold-range').value = _CURRENT_THRESHOLD;
+      document.getElementById('threshold-val').textContent = _CURRENT_THRESHOLD.toFixed(4);
+      document.querySelectorAll('.pw-preset-btn').forEach(function(b) {
+        b.classList.toggle('active', presetId ? b.dataset.presetId === presetId : false);
+      });
+      _updatePresetMeta();
+      if (_HAS_PREDICTED) _doPredict();
+    }
+
+    function _activeFeatureList() {
+      var all = (_LABELS && _LABELS.features) || [];
+      if (_SELECTED_MODEL === 'all') return all;
+      var spec = _WEIGHTS && _WEIGHTS.models && _WEIGHTS.models[_SELECTED_MODEL];
+      var need = new Set((spec && spec.features) || []);
+      return all.filter(function(f) { return need.has(f.name); });
+    }
+
+    function _buildForm() {
+      if (!_LABELS) return;
+      _syncDomToLiveValues();
+      var features = _activeFeatureList();
+      var isScoreOnly = (_SELECTED_MODEL === 'kobayashi' || _SELECTED_MODEL === 'egami' || _SELECTED_MODEL === 'sano');
+      var groups = {};
+      var order = ((_LANG === 'en' ? _LABELS.groups_order_en : _LABELS.groups_order_zh) || []).slice();
+      features.forEach(function(f) {
+        var g = _LANG === 'en' ? f.group_en : f.group_zh;
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(f);
+        if (order.indexOf(g) < 0) order.push(g);
+      });
+
+      var html = '';
+      order.forEach(function(g) {
+        var list = groups[g];
+        if (!list || !list.length) return;
+        html += '<div class="pw-group"><div class="pw-group-header" onclick="this.parentElement.classList.toggle(\'collapsed\')">' +
+          '<span class="pw-group-title">' + g + ' <span class="pw-group-count">' + list.length + _t(' 项', ' items') + '</span></span>' +
+          '<span style="font-size:.74rem;color:var(--color-text-muted)">' + _t('折叠/展开 ▾', 'Toggle ▾') + '</span></div>' +
+          '<div class="pw-group-body"><div class="pw-field-grid">';
+        list.forEach(function(f) {
+          var sc = _SCHEMA_MAP[f.name] || {};
+          var isReq = isScoreOnly || f.core;
+          var req = isReq ? '<span class="kd-req-star" title="' + _t('必填项', 'Required') + '">*</span>' : '';
+          var showLog = !isScoreOnly && f.transform === 'log1p';
+          var badge = showLog ? '<span class="kd-log-badge">log1p</span>' : '';
+          var unit = f.unit ? (' <span class="pw-unit">(' + f.unit + ')</span>') : '';
+          html += '<div class="pw-field"><label for="inp-' + f.name + '">' + _featLabel(f) + unit + req + badge + '</label>';
+          if (f.type === 'binary') {
+            var vals = _LANG === 'en' ? f.values_en : f.values_zh;
+            html += '<select id="inp-' + f.name + '" data-feat="' + f.name + '" onchange="_validateFieldEl(this)">' +
+              '<option value="">' + _t('请选择（留空按众数填补）', 'Select (optional)') + '</option>' +
+              '<option value="0">' + vals['0'] + ' (0)</option>' +
+              '<option value="1">' + vals['1'] + ' (1)</option></select>' +
+              '<div class="kd-field-hint">' + _t('二分类：阴性 (0) / 阳性 (1)', 'Binary: Negative (0) / Positive (1)') + '</div>';
+          } else {
+            html += '<input type="number" id="inp-' + f.name + '" data-feat="' + f.name + '"' +
+              ' step="' + (f.step || 'any') + '" min="' + (f.min != null ? f.min : '') + '" max="' + (f.max != null ? f.max : '') + '"' +
+              ' placeholder="' + _t('中位数 ', 'Median ') + f.median + '"' +
+              ' oninput="_validateFieldEl(this)">' +
+              '<div class="kd-field-hint">' + _t('训练 1%–99%：', 'Train 1–99%: ') + sc.p01 + ' – ' + sc.p99 + '</div>';
+          }
+          html += '<div class="kd-field-warn" id="warn-' + f.name + '"></div></div>';
+        });
+        html += '</div></div></div>';
+      });
+      document.getElementById('pw-form').innerHTML = html;
+      _applyLiveValuesToDom();
+    }
+
+    function _collectAndValidate() {
+      _syncDomToLiveValues();
+      _IMPUTED_SET = new Set();
+      var inputs = {};
+      var activeFeats = _activeFeatureList();
+      var isScoreOnly = (_SELECTED_MODEL === 'kobayashi' || _SELECTED_MODEL === 'egami' || _SELECTED_MODEL === 'sano');
+      var missingReq = [], missingAll = [], hardErrors = [], extrapWarnings = [];
+      var maxMissing = isScoreOnly ? 0 : (_MANIFEST.max_allowed_missing_inputs != null ? _MANIFEST.max_allowed_missing_inputs : 1);
+
+      activeFeats.forEach(function(f) {
+        var fn = f.name;
+        var sc = _SCHEMA_MAP[fn] || {};
+        var v = _LIVE_VALUES[fn];
+        if (v === undefined || v === null || Number.isNaN(+v)) {
+          missingAll.push(_featLabel(f));
+          if (isScoreOnly || f.core) missingReq.push(_featLabel(f));
+          inputs[fn] = +(sc.median != null ? sc.median : 0);
+          _IMPUTED_SET.add(fn);
+        } else {
+          v = +v;
+          inputs[fn] = v;
+          if (sc.type === 'numeric') {
+            if ((sc.min != null && v < sc.min) || (sc.max != null && v > sc.max)) {
+              hardErrors.push(_featLabel(f) + ' = ' + v + ' [' + sc.min + ', ' + sc.max + ']');
+            } else if ((sc.p01 != null && v < sc.p01) || (sc.p99 != null && v > sc.p99)) {
+              extrapWarnings.push(_featLabel(f) + ' = ' + v + ' (' + _t('训练 1%–99%：', 'train 1–99%: ') + sc.p01 + '–' + sc.p99 + ')');
+            }
+          }
+        }
+      });
+
+      if (hardErrors.length) {
+        return { blocked: true, reason: _t('<strong>输入超出合理生理边界，已阻止计算：</strong><br>' + hardErrors.join('；') + '<br>请核对单位后重试。', '<strong>Calculation blocked — outside plausible physiological bounds:</strong><br>' + hardErrors.join('; ')) };
+      }
+      if (missingReq.length) {
+        return { blocked: true, reason: _t('<strong>缺少必填指标，已拒绝计算：</strong>' + missingReq.join('、') + '。<br>请补全以上指标，或点击上方「虚拟教学病例」载入合成示例。', '<strong>Calculation blocked — required predictors missing:</strong> ' + missingReq.join(', ') + '.<br>Complete required fields or load a synthetic teaching case above.') };
+      }
+      if (missingAll.length > maxMissing) {
+        return { blocked: true, reason: _t('<strong>空缺指标过多（已空缺 ' + missingAll.length + ' 项，上限 ' + maxMissing + ' 项），已拒绝自动填补计算：</strong>' + missingAll.join('、') + '。', '<strong>Calculation blocked — too many missing inputs (' + missingAll.length + ' blank; max ' + maxMissing + '):</strong> ' + missingAll.join(', ') + '.') };
+      }
+      return { blocked: false, inputs: inputs, extrapWarnings: extrapWarnings };
+    }
+
+    function _sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
+
+    function _cohortPercentile(prob, dist) {
+      var knots = (dist && dist.quantile_knots) || [];
+      if (!knots.length) return null;
+      var cnt = 0;
+      for (var i = 0; i < knots.length; i++) {
+        if (prob >= knots[i]) cnt = i;
+      }
+      return cnt;
+    }
+
+    function _evalModel(modelKey, spec, inputs, thresholdOverride) {
+      var thr = thresholdOverride != null ? thresholdOverride : +spec.default_threshold;
+      if (spec.kind === 'logistic') {
+        var logit = +(spec.intercept || 0);
+        var drivers = [];
+        var transforms = spec.transforms || {};
+        Object.keys(spec.coef || {}).forEach(function(fname) {
+          var rawVal = +(inputs[fname] || 0);
+          var x = transforms[fname] === 'log1p' ? Math.log1p(Math.max(0, rawVal)) : rawVal;
+          var contrib = ((x - +spec.mean[fname]) / (+spec.scale[fname] || 1)) * (+spec.coef[fname]);
+          logit += contrib;
+          drivers.push({ feature: _labelByName(fname), raw_key: fname, raw_val: rawVal, contribution: contrib });
+        });
+        var prob = _sigmoid(logit);
+        var shift = +(_MANIFEST.temporal_updating_intercept_shift || 1.05);
+        drivers.sort(function(a, b) { return Math.abs(b.contribution) - Math.abs(a.contribution); });
+        return {
+          key: modelKey, kind: 'logistic', prob: prob,
+          updated_prob: modelKey === 'lr10' ? _sigmoid(logit + shift) : null,
+          intercept_shift: shift, threshold: thr, label: prob >= thr ? 1 : 0,
+          percentile: _cohortPercentile(prob, spec.cohort_risk_dist),
+          top_drivers: drivers, dist: spec.cohort_risk_dist, spec: spec
+        };
+      }
+      // Published Japanese reference score
+      var pts = 0, breakdown = [];
+      (spec.rules || []).forEach(function(r) {
+        var v = +(inputs[r.feature] || 0);
+        var met = r.op === '<=' ? (v <= r.cutoff) : (v >= r.cutoff);
+        if (met) pts += r.points;
+        breakdown.push({
+          feature: _labelByName(r.feature), raw_val: v,
+          rule: _LANG === 'en' ? r.desc_en : r.desc_zh,
+          met: met, points: met ? r.points : 0, max_pts: r.points
+        });
+      });
+      var rc = spec.recalibration || { intercept: -2, slope: 0.3 };
+      var probS = _sigmoid(rc.intercept + rc.slope * pts);
+      var origPos = pts >= spec.original_cutoff ? 1 : 0;
+      return {
+        key: modelKey, kind: 'score', score: pts, max_score: spec.max_score,
+        original_cutoff: spec.original_cutoff, orig_label: origPos,
+        prob: probS, threshold: thr, label: probS >= thr ? 1 : 0,
+        percentile: _cohortPercentile(probS, spec.cohort_risk_dist),
+        breakdown: breakdown, dist: spec.cohort_risk_dist, spec: spec
+      };
+    }
+
+    function _doPredict() {
+      var check = _collectAndValidate();
+      var impEl = document.getElementById('imputed-notice');
+      if (check.blocked) {
+        _HAS_PREDICTED = false;
+        impEl.textContent = ''; impEl.classList.remove('show');
+        document.getElementById('pw-results').innerHTML = '<div class="kd-guard-alert err">' + check.reason + '</div>';
+        return;
+      }
+      if (_IMPUTED_SET.size > 0) {
+        var list = Array.from(_IMPUTED_SET).map(_labelByName).join(_t('、', ', '));
+        impEl.textContent = _t('提示：有 1 项非核心指标未填写，已按训练集常数填补（' + list + '）。', 'Note: 1 optional predictor imputed via training median/mode (' + list + ').');
+        impEl.classList.add('show');
+      } else { impEl.textContent = ''; impEl.classList.remove('show'); }
+
+      _HAS_PREDICTED = true;
+      if (_SELECTED_MODEL === 'all') {
+        var allRes = MODEL_ORDER.map(function(k) { return _evalModel(k, _WEIGHTS.models[k], check.inputs, null); });
+        _renderAllModels(allRes, check.extrapWarnings);
+      } else {
+        var res = _evalModel(_SELECTED_MODEL, _WEIGHTS.models[_SELECTED_MODEL], check.inputs, _CURRENT_THRESHOLD);
+        _renderSingleModel(res, check.extrapWarnings);
+      }
+    }
+
+    function _renderSingleModel(p, extrapWarnings) {
+      var warnHtml = (extrapWarnings && extrapWarnings.length)
+        ? '<div class="kd-guard-alert warn"><strong>' + _t('外推预警：', 'Extrapolation Warning: ') + '</strong>' + extrapWarnings.join(_t('；', '; ')) + _t('。模型在极端分布外的外推可靠性受限，请谨慎解读。', '. Interpret predictions outside training support cautiously.') + '</div>'
+        : '';
+
+      var isScore = p.kind === 'score';
+      var isHigh = isScore ? (p.orig_label === 1 || p.label === 1) : (p.label === 1);
+      var cls = isHigh ? (p.prob >= 0.25 || (isScore && p.orig_label === 1) ? 'pos' : 'neu') : 'neg';
+      var badgeTxt = cls === 'pos'
+        ? _t('高风险预警 · 提示 IVIG 抵抗', 'HIGH RISK ALERT · IVIG RESISTANCE')
+        : (cls === 'neu'
+          ? _t('中高风险 · 超过当前判定阈值', 'ELEVATED RISK · ABOVE THRESHOLD')
+          : _t('低风险分层 · 低于当前阈值', 'LOW RISK STRATUM · BELOW THRESHOLD'));
+      var verdict = isHigh
+        ? _t('提示 IVIG 抵抗风险显著升高，建议严密监测退热与冠脉超声并评估强化治疗', 'Elevated risk of IVIG resistance — consider close fever/echo monitoring and intensified therapy assessment')
+        : _t('风险低于当前判定阈值，请继续规范标准 IVIG 治疗与常规随访（非排除试验）', 'Below current decision threshold — continue standard IVIG care and routine monitoring (not a rule-out test)');
+      var pctText = p.percentile != null ? _t('验证队列 P' + p.percentile, 'Cohort P' + p.percentile) : '';
+
+      var subLine = isScore
+        ? _t('原始分：<strong>' + p.score + ' / ' + p.max_score + '</strong>（经典切点 ≥' + p.original_cutoff + '：' + (p.orig_label ? '高危' : '低危') + '）· 本院重校准 P = ' + p.prob.toFixed(4),
+             'Raw Score: <strong>' + p.score + ' / ' + p.max_score + '</strong> (cut-off ≥' + p.original_cutoff + ': ' + (p.orig_label ? 'High' : 'Low') + ') · Recalibrated P = ' + p.prob.toFixed(4))
+        : _t('锁定 ' + MODEL_SHORT[p.key] + ' 预测概率：<strong>' + p.prob.toFixed(4) + '</strong> · 判定阈值 τ = ' + p.threshold.toFixed(4),
+             'Locked ' + MODEL_SHORT[p.key] + ' Probability: <strong>' + p.prob.toFixed(4) + '</strong> · Cut-off τ = ' + p.threshold.toFixed(4));
+
+      var headlineNum = isScore ? (p.score + ' / ' + p.max_score) : ((p.prob * 100).toFixed(1) + '%');
+
+      var driftNotice = '<div class="kd-guard-alert info" style="margin:-4px 0 12px;font-size:.77rem;">' +
+        _t('<strong>校准漂移提示：</strong>模型基于抵抗率 8.4% 的历史开发队列拟合；在高抵抗率中心（如本院 2023–2026 年 18.7%，LR10 O/E = 2.43），原版绝对概率存在系统性低估，请结合下方队列分布位置解读。',
+           '<strong>Calibration Drift Notice:</strong> Derived at 8.4% baseline incidence; in higher-incidence periods (e.g., 18.7% in 2023–2026, LR10 O/E = 2.43), original absolute risk is underestimated—interpret alongside cohort percentile below.') +
+        '</div>';
+
+      var refCard = p.updated_prob != null
+        ? '<div class="kd-ref-card"><strong>' + _t('本地校准参考（2023 截距更新 +' + p.intercept_shift.toFixed(2) + '）：', 'Local Updating Reference (2023 Intercept +' + p.intercept_shift.toFixed(2) + '): ') + (p.updated_prob * 100).toFixed(1) + '%</strong> (P = ' + p.updated_prob.toFixed(4) + ') — ' + _t('仅作高发病率场景下的绝对概率校准参考，不改变上方锁定主模型的分级结论。', 'Calibration reference for higher-incidence settings; does not alter primary stratum.') + '</div>'
+        : '';
+
+      var bottomHtml = '';
+      if (isScore) {
+        bottomHtml = '<div class="pw-drivers-title"><span>' + _t(MODEL_SHORT[p.key] + ' 逐项临床计分明细', MODEL_SHORT[p.key] + ' Itemized Scoring Breakdown') + '</span></div>' +
+          '<table class="wb-table"><thead><tr><th>' + _t('计分标准', 'Criterion') + '</th><th class="num">' + _t('输入值', 'Value') + '</th><th class="num">' + _t('得分', 'Points') + '</th></tr></thead><tbody>';
+        p.breakdown.forEach(function(r) {
+          bottomHtml += '<tr class="' + (r.met ? 'primary' : '') + '"><td>' + r.rule + '</td><td class="num">' + r.raw_val + '</td><td class="num">' + (r.met ? ('+' + r.points) : '0') + ' / ' + r.max_pts + '</td></tr>';
+        });
+        bottomHtml += '</tbody></table>';
+      } else {
+        bottomHtml = '<div class="pw-drivers-title"><span>' + _t('单病例局部归因（相对训练集均值 · log-odds）', 'Individual Log-Odds Contributions (vs Train Mean)') + '</span>' +
+          '<span style="font-size:.73rem;color:var(--color-text-secondary);font-weight:500;">' + _t('红：推高风险 / 蓝：降低风险', 'Red: Risk+ / Blue: Risk−') + '</span></div>' +
+          '<div id="pw-drivers-chart" class="pw-drivers-chart"></div>';
+      }
+
+      var html = warnHtml +
+        '<div class="pw-prob-card ' + cls + '">' +
+        '<div style="min-width:0;"><span class="kd-verdict-badge ' + cls + '">' + badgeTxt + '</span>' +
+        '<div class="pw-prob-label" style="font-size:.92rem;line-height:1.45;">' + verdict + '</div>' +
+        '<div class="pw-prob-sub">' + subLine + '</div></div>' +
+        '<div class="kd-prob-pill"><div class="pw-prob-num" style="' + (isScore ? 'font-size:1.55rem;' : '') + '">' + headlineNum + '</div>' +
+        '<div class="kd-prob-cap">' + pctText + '</div></div></div>' +
+        driftNotice +
+        '<div class="pw-drivers-title"><span>' + _t('个体风险在时间验证队列中的分布定位（n = 524）', 'Individual Risk Placement in Temporal Validation Cohort (n = 524)') + '</span>' +
+        '<span style="font-size:.73rem;color:var(--color-text-secondary);font-weight:500;">' + pctText + '</span></div>' +
+        '<div id="pw-dist-chart" style="width:100%;height:225px;margin-bottom:8px;"></div>' +
+        refCard + bottomHtml;
+
+      document.getElementById('pw-results').innerHTML = html;
+      _renderCohortDistributionPlot(p);
+      if (!isScore && p.top_drivers && p.top_drivers.length) _renderDrivers(p.top_drivers);
+    }
+
+    function _renderCohortDistributionPlot(p) {
+      var el = document.getElementById('pw-dist-chart');
+      if (!el || typeof echarts === 'undefined' || !p.dist) return;
+      if (_DIST_CHART) _DIST_CHART.dispose();
+      var chart = echarts.init(el);
+      _DIST_CHART = chart;
+
+      var bins = p.dist.bins || [];
+      // Show 0–100% if patient is high, or tighter 0–50% when both patient and threshold are low for clarity
+      var maxNeeded = Math.max(p.prob, p.updated_prob || 0, p.threshold, 0.35);
+      var xMax = maxNeeded > 0.50 ? 100 : 50;
+      var barData = bins.filter(function(b) { return b.lo * 100 < xMax; }).map(function(b) {
+        return {
+          value: [+(b.mid * 100).toFixed(1), b.pct],
+          lo: (b.lo * 100).toFixed(0), hi: (b.hi * 100).toFixed(0),
+          cnt: b.count, obs: b.obs_rate
+        };
+      });
+      var maxY = Math.max.apply(null, barData.map(function(b) { return b.value[1]; }).concat([10]));
+      var patientPct = +(p.prob * 100).toFixed(1);
+      var thrPct = +(p.threshold * 100).toFixed(1);
+
+      var markLines = [
+        {
+          xAxis: thrPct,
+          lineStyle: { color: '#475569', type: 'dashed', width: 1.5 },
+          label: { show: true, position: 'insideEndTop', formatter: _t('阈值 τ=' + thrPct + '%', 'τ=' + thrPct + '%'), color: '#475569', fontSize: 10, fontWeight: 600 }
+        },
+        {
+          xAxis: patientPct,
+          lineStyle: { color: '#C0392B', type: 'solid', width: 2.5 },
+          label: { show: true, position: 'end', formatter: _t('当前患儿 ' + patientPct + '%', 'Patient ' + patientPct + '%'), color: '#C0392B', fontSize: 11, fontWeight: 800, backgroundColor: '#FEF2F2', padding: [2, 6], borderRadius: 4 }
+        }
+      ];
+      if (p.updated_prob != null) {
+        var updPct = +(p.updated_prob * 100).toFixed(1);
+        markLines.push({
+          xAxis: updPct,
+          lineStyle: { color: '#2563EB', type: 'dotted', width: 1.8 },
+          label: { show: true, position: 'insideMiddleTop', formatter: _t('2023更新 ' + updPct + '%', 'Upd. ' + updPct + '%'), color: '#2563EB', fontSize: 9.5, fontWeight: 600 }
+        });
+      }
+
+      chart.setOption({
+        animation: false,
+        tooltip: {
+          trigger: 'item',
+          formatter: function(params) {
+            var d = params.data;
+            if (!d || d.cnt == null) return '';
+            var obsStr = d.obs != null ? (d.obs * 100).toFixed(1) + '%' : '—';
+            return '<strong>' + _t('预测风险区间：', 'Predicted risk bin: ') + d.lo + '%–' + d.hi + '%</strong><br/>' +
+              _t('验证队列占比：', 'Validation cohort share: ') + d.value[1].toFixed(1) + '% (n=' + d.cnt + ')<br/>' +
+              _t('该区间实测抵抗率：', 'Observed resistance: ') + obsStr;
+          }
+        },
+        grid: { left: 46, right: 24, top: 34, bottom: 38 },
+        xAxis: {
+          type: 'value', min: 0, max: xMax,
+          name: _t('模型预测概率 (%)', 'Predicted Probability (%)'), nameLocation: 'middle', nameGap: 22,
+          axisLabel: { formatter: '{value}%', fontSize: 10, color: '#64748B' }
+        },
+        yAxis: {
+          type: 'value', min: 0, max: Math.ceil(maxY * 1.18),
+          name: _t('队列占比 (%)', 'Cohort (%)'),
+          axisLabel: { formatter: '{value}%', fontSize: 10, color: '#64748B' },
+          splitLine: { lineStyle: { type: 'dashed', color: '#E2E8F0' } }
+        },
+        series: [{
+          type: 'bar', barWidth: xMax === 100 ? 11 : 18,
+          itemStyle: { color: 'rgba(148, 163, 184, 0.45)', borderColor: '#94A3B8', borderWidth: 0.8, borderRadius: [3, 3, 0, 0] },
+          data: barData,
+          markLine: { silent: true, symbol: ['none', 'circle'], symbolSize: 6, data: markLines }
+        }]
+      });
+    }
+
+    function _renderAllModels(allRes, extrapWarnings) {
+      var warnHtml = (extrapWarnings && extrapWarnings.length)
+        ? '<div class="kd-guard-alert warn"><strong>' + _t('外推预警：', 'Extrapolation Warning: ') + '</strong>' + extrapWarnings.join(_t('；', '; ')) + '</div>'
+        : '';
+      var highVotes = allRes.filter(function(r) { return r.kind === 'score' ? (r.orig_label === 1) : (r.label === 1); }).length;
+      var jpHigh = allRes.filter(function(r) { return r.kind === 'score' && r.orig_label === 1; }).length;
+      var verdictCls = highVotes >= 4 ? 'pos' : (highVotes <= 1 ? 'neg' : 'neu');
+      var badgeTxt = highVotes === allRes.length
+        ? _t('高危一致预警 · ALL HIGH RISK', 'UNANIMOUS HIGH RISK ALERT')
+        : (highVotes === 0
+          ? _t('全模型一致低风险', 'UNANIMOUS LOW RISK')
+          : _t('跨模型风险分层存在差异', 'MIXED CROSS-MODEL STRATIFICATION'));
+      var consensusTitle = highVotes === allRes.length
+        ? _t('全部 6 个模型一致判定为 IVIG 抵抗高风险', 'All 6 models consistently flag elevated IVIG resistance risk')
+        : (highVotes === 0
+          ? _t('全部 6 个模型一致判定为低风险', 'All 6 models consistently classify this profile as low risk')
+          : _t(highVotes + ' / ' + allRes.length + ' 个模型提示高风险，建议重点参考主模型 LR10 并结合临床', highVotes + ' of ' + allRes.length + ' models flag high risk — prioritise primary LR10 alongside clinical judgement'));
+
+      var lr10R = allRes[0];
+      var consensusCard = '<div class="kd-consensus-card ' + verdictCls + '">' +
+        '<div class="kd-consensus-top">' +
+          '<div><span class="kd-verdict-badge ' + verdictCls + '">' + badgeTxt + '</span>' +
+          '<div class="kd-consensus-title">' + consensusTitle + '</div></div>' +
+          '<div class="kd-vote-pill">' + highVotes + ' / ' + allRes.length + ' ' + _t('模型高危', 'Flagged') + '</div>' +
+        '</div>' +
+        '<div class="kd-mini-kpis">' +
+          '<div class="kd-mini-kpi ' + (lr10R.label === 1 ? 'hl' : '') + '"><div class="mk-lbl">' + _t('主模型 LR10 (验证队列百分位)', 'Primary LR10 (Cohort Pct)') + '</div><div class="mk-val">' + (lr10R.prob * 100).toFixed(1) + '% · P' + lr10R.percentile + '</div></div>' +
+          '<div class="kd-mini-kpi"><div class="mk-lbl">' + _t('2023 本地截距更新参考 (+1.05)', '2023 Intercept Update (+1.05)') + '</div><div class="mk-val">' + (lr10R.updated_prob * 100).toFixed(1) + '%</div></div>' +
+          '<div class="kd-mini-kpi"><div class="mk-lbl">' + _t('日本经典参考评分 (原始切点)', 'Japanese Scores (Orig. Cut-off)') + '</div><div class="mk-val">' + jpHigh + ' / 3 ' + _t('高危', 'High') + '</div></div>' +
+        '</div></div>';
+
+      var tbl = '<div style="overflow-x:auto;"><table class="wb-table" style="font-size:.82rem;"><thead><tr>' +
+        '<th>' + _t('模型', 'Model') + '</th>' +
+        '<th class="num">' + _t('预测概率 / 原始分', 'Predicted Risk / Score') + '</th>' +
+        '<th class="num">' + _t('锁定切点', 'Cut-off') + '</th>' +
+        '<th class="num">' + _t('队列百分位', 'Percentile') + '</th>' +
+        '<th style="text-align:center;">' + _t('风险判定', 'Status') + '</th></tr></thead><tbody>';
+      allRes.forEach(function(r) {
+        var roleTxt = r.spec.role === 'primary' ? _t('主模型', 'Primary') : (r.spec.role === 'secondary' ? _t('次要', 'Secondary') : _t('日本参考', 'JP Ref.'));
+        var valStr = r.kind === 'score' ? ('<strong>' + (r.prob * 100).toFixed(1) + '%</strong> <span style="color:#64748b">(' + r.score + '/' + r.max_score + ')</span>') : ('<strong>' + (r.prob * 100).toFixed(1) + '%</strong>');
+        var cutStr = r.kind === 'score' ? ('≥' + r.original_cutoff + ' (' + (r.threshold * 100).toFixed(1) + '%)') : ('τ = ' + (r.threshold * 100).toFixed(1) + '%');
+        var hi = r.kind === 'score' ? (r.orig_label === 1) : (r.label === 1);
+        var vBadge = hi
+          ? '<span class="kd-status-pill high">' + _t('高风险', 'HIGH RISK') + '</span>'
+          : '<span class="kd-status-pill low">' + _t('低风险', 'Low Risk') + '</span>';
+        tbl += '<tr class="' + (r.key === 'lr10' ? 'primary' : '') + '">' +
+          '<td style="white-space:nowrap;"><b>' + MODEL_SHORT[r.key] + '</b> <span class="kd-role-chip ' + r.spec.role + '">' + roleTxt + '</span></td>' +
+          '<td class="num" style="white-space:nowrap;">' + valStr + '</td>' +
+          '<td class="num" style="white-space:nowrap;color:#64748b;">' + cutStr + '</td>' +
+          '<td class="num">P' + r.percentile + '</td>' +
+          '<td style="text-align:center;">' + vBadge + '</td></tr>';
+      });
+      tbl += '</tbody></table></div>';
+
+      var html = warnHtml + consensusCard +
+        '<div class="pw-drivers-title"><span>' + _t('6 模型预测概率 vs 各模型锁定判定切点 τ', 'Cross-Model Predicted Probability vs. Locked Decision Cut-Off (τ)') + '</span>' +
+        '<span style="font-size:.73rem;color:var(--color-text-secondary);font-weight:500;">' + _t('深红：主模型 / 蓝：次要模型 / 灰：日本参考 / 黑菱形：切点 τ', 'Crimson: Primary · Blue: Secondary · Slate: JP Ref. · ◆ Cut-off τ') + '</span></div>' +
+        '<div id="pw-dist-chart" style="width:100%;height:268px;margin-bottom:14px;"></div>' + tbl;
+
+      document.getElementById('pw-results').innerHTML = html;
+
+      var el = document.getElementById('pw-dist-chart');
+      if (el && typeof echarts !== 'undefined') {
+        if (_DIST_CHART) _DIST_CHART.dispose();
+        var chart = echarts.init(el);
+        _DIST_CHART = chart;
+        var rev = allRes.slice().reverse();
+        chart.setOption({
+          animation: false,
+          tooltip: {
+            trigger: 'axis', axisPointer: { type: 'shadow' },
+            formatter: function(ps) {
+              var idx = ps[0].dataIndex;
+              var r = rev[idx];
+              var sc = r.kind === 'score' ? ('<br/>' + _t('原始分：', 'Raw score: ') + r.score + '/' + r.max_score + ' (≥' + r.original_cutoff + ')') : '';
+              return '<strong>' + MODEL_SHORT[r.key] + '</strong><br/>' +
+                _t('预测概率：', 'Predicted prob.: ') + '<b>' + (r.prob * 100).toFixed(1) + '%</b> (P' + r.percentile + ')<br/>' +
+                _t('锁定切点 τ：', 'Locked cut-off τ: ') + (r.threshold * 100).toFixed(1) + '%' + sc;
+            }
+          },
+          legend: { top: 0, right: 8, textStyle: { fontSize: 11 } },
+          grid: { left: 16, right: 88, top: 30, bottom: 26, containLabel: true },
+          xAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%', fontSize: 10, color: '#64748B' }, splitLine: { lineStyle: { type: 'dashed', color: '#E2E8F0' } } },
+          yAxis: { type: 'category', data: rev.map(function(r) { return MODEL_SHORT[r.key]; }), axisLabel: { fontWeight: 700, fontSize: 11.5, color: '#1E293B' } },
+          series: [
+            {
+              name: _t('预测概率 (%)', 'Predicted Probability (%)'),
+              type: 'bar', barMaxWidth: 20, z: 2,
+              data: rev.map(function(r) {
+                var col = r.key === 'lr10' ? '#C0392B' : (r.spec.role === 'secondary' ? '#2563EB' : '#64748B');
+                var lbl = r.kind === 'score' ? ((r.prob * 100).toFixed(1) + '% (' + r.score + '/' + r.max_score + ')') : ((r.prob * 100).toFixed(1) + '%');
+                return { value: +(r.prob * 100).toFixed(1), lbl: lbl, itemStyle: { color: col, borderRadius: [0, 5, 5, 0] } };
+              }),
+              label: { show: true, position: 'right', formatter: function(p) { return p.data.lbl; }, fontSize: 11, fontWeight: 700, color: '#0F172A' }
+            },
+            {
+              name: _t('模型锁定切点 τ', 'Model Cut-Off τ'),
+              type: 'scatter', symbol: 'diamond', symbolSize: 11, z: 5,
+              itemStyle: { color: '#0F172A', borderColor: '#FFFFFF', borderWidth: 1.5 },
+              data: rev.map(function(r) { return +(r.threshold * 100).toFixed(1); })
+            }
+          ]
+        });
+      }
+    }
+
+    function _renderDrivers(drivers) {
+      var el = document.getElementById('pw-drivers-chart');
+      if (!el || typeof echarts === 'undefined') return;
+      if (_DRIVER_CHART) _DRIVER_CHART.dispose();
+      var chart = echarts.init(el);
+      _DRIVER_CHART = chart;
+      var rows = drivers.slice(0, 8).map(function(d) { return { name: d.feature, value: Math.abs(d.contribution), raw: d }; });
+      rows.sort(function(a, b) { return a.value - b.value; });
+      chart.setOption({
+        animation: false,
+        tooltip: {
+          backgroundColor: 'rgba(15,23,42,0.92)', borderWidth: 0, textStyle: { color: '#fff', fontSize: 12 },
+          formatter: function(p) {
+            var r = p.data.raw;
+            return '<strong>' + r.feature + '</strong><br/>' + _t('输入值：', 'Input: ') + r.raw_val + '<br/>' + _t('对数几率贡献：', 'Log-odds contrib.: ') + (r.contribution > 0 ? '+' : '') + r.contribution.toFixed(4);
+          }
+        },
+        grid: { left: 12, right: 48, top: 8, bottom: 20, containLabel: true },
+        xAxis: { type: 'value', splitNumber: 4, splitLine: { lineStyle: { type: 'dashed', color: '#E2E8F0' } }, axisLabel: { color: '#64748B', fontSize: 10, hideOverlap: true } },
+        yAxis: { type: 'category', data: rows.map(function(r) { return r.name; }), axisLabel: { color: '#334155', fontSize: 11 } },
+        series: [{
+          type: 'bar', barMaxWidth: 18,
+          data: rows.map(function(r) {
+            return { value: r.value, raw: r.raw, itemStyle: { color: r.raw.contribution > 0 ? '#C0392B' : '#2563EB', borderRadius: [0, 5, 5, 0] } };
+          }),
+          label: { show: true, position: 'right', fontSize: 11, fontWeight: 600, color: '#334155', formatter: function(p) { var c = p.data.raw.contribution; return (c > 0 ? '+' : '') + c.toFixed(2); } }
+        }]
+      });
+    }
+
+    function _clearForm(keepBanner) {
+      _LIVE_VALUES = {}; _ACTIVE_DEMO = null; _HAS_PREDICTED = false;
+      document.querySelectorAll('[data-feat]').forEach(function(el) { el.value = ''; _validateFieldEl(el); });
+      _IMPUTED_SET = new Set();
+      if (!keepBanner) {
+        document.getElementById('sample-banner').classList.remove('show');
+        var impEl = document.getElementById('imputed-notice'); impEl.textContent = ''; impEl.classList.remove('show');
+        document.getElementById('pw-results').innerHTML = '<div class="pw-empty-hint">' + I18N[_LANG].empty_result + '</div>';
+      }
+    }
+
+    function _applyLang(lang) {
+      _LANG = lang;
+      localStorage.setItem('kd_portal_lang_v2', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.title = lang === 'en' ? 'Risk Calculator — KD IVIG Resistance Portal (LR10)' : '临床预测工作台 — 川崎病 IVIG 抵抗临床预测平台（LR10）';
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b) { b.classList.toggle('active', b.dataset.langBtn === lang); });
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.dataset.i18n;
+        if (dict[k] != null) el.innerHTML = dict[k];
+      });
+      _populateModelSelect();
+      _renderPresets();
+      _renderDemos();
+      _updateFormGuardHint();
+      _buildForm();
+      _renderDemoBanner();
+      if (_HAS_PREDICTED) _doPredict();
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target.dataset && e.target.dataset.langBtn) _applyLang(e.target.dataset.langBtn);
+    });
+    window.addEventListener('resize', function() { if (_DIST_CHART) _DIST_CHART.resize(); if (_DRIVER_CHART) _DRIVER_CHART.resize(); });
+    document.querySelector('.nav-toggle').addEventListener('click', function() { document.querySelector('.site-nav').classList.toggle('active'); });
+    document.addEventListener('DOMContentLoaded', _init);
+  </script>
+</body>
+</html>

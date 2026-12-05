@@ -1,0 +1,84 @@
+{
+  "features": [
+    {
+      "name": "WBC",
+      "label_zh": "白细胞计数 (WBC)",
+      "label_en": "White Blood Cell Count (WBC)",
+      "rank": 1,
+      "importance": 0.42978,
+      "bootstrap_freq": 0.704
+    },
+    {
+      "name": "CRP",
+      "label_zh": "C 反应蛋白 (CRP)",
+      "label_en": "C-Reactive Protein (CRP)",
+      "rank": 2,
+      "importance": 0.31955,
+      "bootstrap_freq": 0.69
+    },
+    {
+      "name": "path_any_positive",
+      "label_zh": "任一病原体检测阳性",
+      "label_en": "Any Pathogen Detected",
+      "rank": 3,
+      "importance": 0.26888,
+      "bootstrap_freq": 0.644
+    },
+    {
+      "name": "EO_pct",
+      "label_zh": "嗜酸性粒细胞比例 (EO%)",
+      "label_en": "Eosinophil Percentage (EO%)",
+      "rank": 4,
+      "importance": 0.21897,
+      "bootstrap_freq": 0.404
+    },
+    {
+      "name": "IL6_any_first",
+      "label_zh": "白细胞介素-6 (IL-6，首次)",
+      "label_en": "Interleukin-6 (IL-6, first)",
+      "rank": 5,
+      "importance": 0.19399,
+      "bootstrap_freq": 0.698
+    },
+    {
+      "name": "DBIL",
+      "label_zh": "直接胆红素 (DBIL)",
+      "label_en": "Direct Bilirubin (DBIL)",
+      "rank": 6,
+      "importance": 0.1882,
+      "bootstrap_freq": 0.542
+    },
+    {
+      "name": "G6PD_any_first",
+      "label_zh": "G6PD 酶活性（首次）",
+      "label_en": "G6PD Activity (first)",
+      "rank": 7,
+      "importance": 0.18502,
+      "bootstrap_freq": 0.584
+    },
+    {
+      "name": "RDW",
+      "label_zh": "红细胞分布宽度 (RDW-CV)",
+      "label_en": "Red Cell Distribution Width (RDW-CV)",
+      "rank": 8,
+      "importance": 0.17973,
+      "bootstrap_freq": 0.518
+    },
+    {
+      "name": "baseline_maxZ_preIVIG",
+      "label_zh": "IVIG 前冠脉最大 Z 值",
+      "label_en": "Pre-IVIG Max Coronary Z-score",
+      "rank": 9,
+      "importance": 0.16232,
+      "bootstrap_freq": 0.74
+    },
+    {
+      "name": "PCT_any_first",
+      "label_zh": "降钙素原 (PCT，首次)",
+      "label_en": "Procalcitonin (PCT, first)",
+      "rank": 10,
+      "importance": 0.0268,
+      "bootstrap_freq": 0.358
+    }
+  ]
+}

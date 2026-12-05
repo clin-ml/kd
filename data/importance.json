@@ -1,0 +1,377 @@
+{
+  "shap_global": {
+    "LR10": [
+      {
+        "feature": "WBC",
+        "label_zh": "白细胞计数 (WBC)",
+        "label_en": "White Blood Cell Count (WBC)",
+        "mean_abs_shap": 0.42978,
+        "mean_signed_shap": 0.00941
+      },
+      {
+        "feature": "CRP",
+        "label_zh": "C 反应蛋白 (CRP)",
+        "label_en": "C-Reactive Protein (CRP)",
+        "mean_abs_shap": 0.31955,
+        "mean_signed_shap": -0.08031
+      },
+      {
+        "feature": "path_any_positive",
+        "label_zh": "任一病原体检测阳性",
+        "label_en": "Any Pathogen Detected",
+        "mean_abs_shap": 0.26888,
+        "mean_signed_shap": -0.04996
+      },
+      {
+        "feature": "EO_pct",
+        "label_zh": "嗜酸性粒细胞比例 (EO%)",
+        "label_en": "Eosinophil Percentage (EO%)",
+        "mean_abs_shap": 0.21897,
+        "mean_signed_shap": 0.00759
+      },
+      {
+        "feature": "IL6_any_first",
+        "label_zh": "白细胞介素-6 (IL-6)",
+        "label_en": "Interleukin-6 (IL-6, first)",
+        "mean_abs_shap": 0.19399,
+        "mean_signed_shap": -0.02848
+      },
+      {
+        "feature": "DBIL",
+        "label_zh": "直接胆红素 (DBIL)",
+        "label_en": "Direct Bilirubin (DBIL)",
+        "mean_abs_shap": 0.1882,
+        "mean_signed_shap": -0.02858
+      },
+      {
+        "feature": "G6PD_any_first",
+        "label_zh": "G6PD 酶活性",
+        "label_en": "G6PD Activity (first)",
+        "mean_abs_shap": 0.18502,
+        "mean_signed_shap": -0.09247
+      },
+      {
+        "feature": "RDW",
+        "label_zh": "红细胞分布宽度 (RDW-CV)",
+        "label_en": "Red Cell Distribution Width (RDW-CV)",
+        "mean_abs_shap": 0.17973,
+        "mean_signed_shap": 0.0506
+      },
+      {
+        "feature": "baseline_maxZ_preIVIG",
+        "label_zh": "IVIG 前冠脉最大 Z 值",
+        "label_en": "Pre-IVIG Max Coronary Z-score",
+        "mean_abs_shap": 0.16232,
+        "mean_signed_shap": -0.02173
+      },
+      {
+        "feature": "PCT_any_first",
+        "label_zh": "降钙素原 (PCT)",
+        "label_en": "Procalcitonin (PCT, first)",
+        "mean_abs_shap": 0.0268,
+        "mean_signed_shap": 0.00119
+      }
+    ]
+  },
+  "bootstrap_lasso_stability": [
+    {
+      "variable": "baseline_maxZ_preIVIG",
+      "label_zh": "IVIG 前冠脉最大 Z 值",
+      "label_en": "Max coronary Z before IVIG",
+      "frequency": 0.74,
+      "in_lr10": 1
+    },
+    {
+      "variable": "WBC",
+      "label_zh": "白细胞计数 (WBC)",
+      "label_en": "WBC",
+      "frequency": 0.704,
+      "in_lr10": 1
+    },
+    {
+      "variable": "IL6_any_first",
+      "label_zh": "白细胞介素-6 (IL-6)",
+      "label_en": "IL-6 (first)",
+      "frequency": 0.698,
+      "in_lr10": 1
+    },
+    {
+      "variable": "CRP",
+      "label_zh": "C 反应蛋白 (CRP)",
+      "label_en": "CRP",
+      "frequency": 0.69,
+      "in_lr10": 1
+    },
+    {
+      "variable": "path_any_positive",
+      "label_zh": "任一病原体检测阳性",
+      "label_en": "Any pathogen detected",
+      "frequency": 0.644,
+      "in_lr10": 1
+    },
+    {
+      "variable": "G6PD_any_first",
+      "label_zh": "G6PD 酶活性",
+      "label_en": "G6PD activity (first)",
+      "frequency": 0.584,
+      "in_lr10": 1
+    },
+    {
+      "variable": "DBIL",
+      "label_zh": "直接胆红素 (DBIL)",
+      "label_en": "Direct bilirubin",
+      "frequency": 0.542,
+      "in_lr10": 1
+    },
+    {
+      "variable": "RDW",
+      "label_zh": "红细胞分布宽度 (RDW-CV)",
+      "label_en": "RDW-CV",
+      "frequency": 0.518,
+      "in_lr10": 1
+    },
+    {
+      "variable": "EO_pct",
+      "label_zh": "嗜酸性粒细胞比例 (EO%)",
+      "label_en": "Eosinophils (%)",
+      "frequency": 0.404,
+      "in_lr10": 1
+    },
+    {
+      "variable": "PCT_any_first",
+      "label_zh": "降钙素原 (PCT)",
+      "label_en": "Procalcitonin (first)",
+      "frequency": 0.358,
+      "in_lr10": 1
+    },
+    {
+      "variable": "TBIL",
+      "label_zh": "总胆红素 (TBIL)",
+      "label_en": "Total bilirubin",
+      "frequency": 0.352,
+      "in_lr10": 0
+    },
+    {
+      "variable": "CRP_ALB",
+      "label_zh": "CRP/白蛋白比值 (CAR)",
+      "label_en": "CRP/albumin ratio",
+      "frequency": 0.346,
+      "in_lr10": 0
+    },
+    {
+      "variable": "IgA",
+      "label_zh": "免疫球蛋白 A (IgA)",
+      "label_en": "IgA",
+      "frequency": 0.336,
+      "in_lr10": 0
+    },
+    {
+      "variable": "fever_days_adm",
+      "label_zh": "入院前发热天数",
+      "label_en": "Fever duration",
+      "frequency": 0.28,
+      "in_lr10": 0
+    },
+    {
+      "variable": "ALT",
+      "label_zh": "谷丙转氨酶 (ALT)",
+      "label_en": "ALT",
+      "frequency": 0.256,
+      "in_lr10": 0
+    },
+    {
+      "variable": "PLT",
+      "label_zh": "血小板计数 (PLT)",
+      "label_en": "Platelets",
+      "frequency": 0.234,
+      "in_lr10": 0
+    },
+    {
+      "variable": "NLR",
+      "label_zh": "中性粒/淋巴细胞比值 (NLR)",
+      "label_en": "NLR",
+      "frequency": 0.208,
+      "in_lr10": 0
+    },
+    {
+      "variable": "IgG",
+      "label_zh": "免疫球蛋白 G (IgG)",
+      "label_en": "IgG",
+      "frequency": 0.2,
+      "in_lr10": 0
+    },
+    {
+      "variable": "ALB",
+      "label_zh": "白蛋白 (ALB)",
+      "label_en": "Albumin",
+      "frequency": 0.178,
+      "in_lr10": 0
+    },
+    {
+      "variable": "C4",
+      "label_zh": "补体 C4",
+      "label_en": "Complement C4",
+      "frequency": 0.172,
+      "in_lr10": 0
+    },
+    {
+      "variable": "male",
+      "label_zh": "男性",
+      "label_en": "Male sex",
+      "frequency": 0.154,
+      "in_lr10": 0
+    },
+    {
+      "variable": "BUN",
+      "label_zh": "尿素氮 (BUN)",
+      "label_en": "Urea",
+      "frequency": 0.152,
+      "in_lr10": 0
+    },
+    {
+      "variable": "Na",
+      "label_zh": "血钠 (Na)",
+      "label_en": "Sodium",
+      "frequency": 0.144,
+      "in_lr10": 0
+    },
+    {
+      "variable": "CK",
+      "label_zh": "肌酸激酶 (CK)",
+      "label_en": "Creatine kinase",
+      "frequency": 0.124,
+      "in_lr10": 0
+    },
+    {
+      "variable": "MP_positive",
+      "label_zh": "肺炎支原体阳性",
+      "label_en": "Mycoplasma positive",
+      "frequency": 0.118,
+      "in_lr10": 0
+    }
+  ],
+  "rf": {
+    "top_features": [
+      {
+        "feature": "DBIL",
+        "label_zh": "直接胆红素 (DBIL)",
+        "label_en": "Direct bilirubin",
+        "importance": 0.05077
+      },
+      {
+        "feature": "PLT",
+        "label_zh": "血小板计数 (PLT)",
+        "label_en": "Platelets",
+        "importance": 0.04779
+      },
+      {
+        "feature": "C3",
+        "label_zh": "补体 C3",
+        "label_en": "Complement C3",
+        "importance": 0.04655
+      },
+      {
+        "feature": "CRP_ALB",
+        "label_zh": "CRP/白蛋白比值 (CAR)",
+        "label_en": "CRP/albumin ratio",
+        "importance": 0.03762
+      },
+      {
+        "feature": "IgG",
+        "label_zh": "免疫球蛋白 G (IgG)",
+        "label_en": "IgG",
+        "importance": 0.03693
+      },
+      {
+        "feature": "G6PD_any_first",
+        "label_zh": "G6PD 酶活性",
+        "label_en": "G6PD activity (first)",
+        "importance": 0.0365
+      },
+      {
+        "feature": "WBC",
+        "label_zh": "白细胞计数 (WBC)",
+        "label_en": "WBC",
+        "importance": 0.03621
+      },
+      {
+        "feature": "CRP",
+        "label_zh": "C 反应蛋白 (CRP)",
+        "label_en": "CRP",
+        "importance": 0.03454
+      },
+      {
+        "feature": "TBIL",
+        "label_zh": "总胆红素 (TBIL)",
+        "label_en": "Total bilirubin",
+        "importance": 0.03353
+      },
+      {
+        "feature": "IL6_any_first",
+        "label_zh": "白细胞介素-6 (IL-6)",
+        "label_en": "IL-6 (first)",
+        "importance": 0.03144
+      },
+      {
+        "feature": "baseline_maxZ_preIVIG",
+        "label_zh": "IVIG 前冠脉最大 Z 值",
+        "label_en": "Max coronary Z before IVIG",
+        "importance": 0.03047
+      },
+      {
+        "feature": "MONO_pct",
+        "label_zh": "单核细胞比例 (MONO%)",
+        "label_en": "Monocytes (%)",
+        "importance": 0.02634
+      },
+      {
+        "feature": "NEUT_pct",
+        "label_zh": "中性粒细胞比例 (NEUT%)",
+        "label_en": "Neutrophils (%)",
+        "importance": 0.02564
+      },
+      {
+        "feature": "NLR",
+        "label_zh": "中性粒/淋巴细胞比值 (NLR)",
+        "label_en": "NLR",
+        "importance": 0.02453
+      },
+      {
+        "feature": "illness_day_ivig",
+        "label_zh": "首剂 IVIG 病程日",
+        "label_en": "Illness day at IVIG",
+        "importance": 0.02367
+      },
+      {
+        "feature": "IgA",
+        "label_zh": "免疫球蛋白 A (IgA)",
+        "label_en": "IgA",
+        "importance": 0.02354
+      },
+      {
+        "feature": "C4",
+        "label_zh": "补体 C4",
+        "label_en": "Complement C4",
+        "importance": 0.02259
+      },
+      {
+        "feature": "RDW",
+        "label_zh": "红细胞分布宽度 (RDW-CV)",
+        "label_en": "RDW-CV",
+        "importance": 0.02213
+      },
+      {
+        "feature": "ESR",
+        "label_zh": "血沉 (ESR)",
+        "label_en": "ESR",
+        "importance": 0.02205
+      },
+      {
+        "feature": "LYMPH_pct",
+        "label_zh": "淋巴细胞比例 (LYMPH%)",
+        "label_en": "Lymphocytes (%)",
+        "importance": 0.02153
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "figures": [
+    {
+      "id": "Figure1",
+      "stem": "Figure1_study_design",
+      "type": "main",
+      "title_zh": "Fig. 1 · 研究设计、队列筛选与结局分布",
+      "desc_zh": "(A) 4,571 例住院筛查至 1,334 例连续符合条件患儿（训练 2018–2022 n = 810；时间验证 2023–2026 n = 524）；(B) 两时期结局分布；(C) 含 2018/2019/2026 不完全随访年份标注的年度 IVIG 抵抗率与 Wilson 95% CI。",
+      "title_en": "Fig. 1 · Study Design, Cohort Screening, and Outcome Distribution",
+      "desc_en": "(A) Screening funnel (4,571 hospitalisations to 1,334 eligible children: training 2018–2022, n = 810; temporal validation 2023–2026, n = 524); (B) outcome distribution by period; (C) annual IVIG resistance rates with Wilson 95% CIs and partial-ascertainment years (2018, 2019, 2026)."
+    },
+    {
+      "id": "Figure2",
+      "stem": "Figure2_variable_selection_nomogram",
+      "type": "main",
+      "title_zh": "Fig. 2 · 训练集变量筛选与 LR10 列线图",
+      "desc_zh": "(A) 44 项候选变量 LASSO 标准化系数路径；(B) 10 折 CV 偏差曲线（λ1se 与 λmin）；(C) 500 次 Bootstrap 入选频率前 20（PCT 36% vs TBIL 35% 处于预设前 10 边界）；(D) LR10 锁定列线图与典型验证病例示例（冠脉 Z ≤ 12）。",
+      "title_en": "Fig. 2 · Predictor Selection in Training and the LR10 Nomogram",
+      "desc_en": "(A) LASSO standardised coefficient paths across 44 candidates; (B) 10-fold CV binomial deviance (λ1se and λmin); (C) top 20 frequencies across 500 training bootstraps (PCT 36% vs TBIL 35% boundary); (D) locked LR10 nomogram with illustrative validation patient (coronary Z ≤ 12)."
+    },
+    {
+      "id": "Figure3",
+      "stem": "Figure3_model_performance",
+      "type": "main",
+      "title_zh": "Fig. 3 · LR10 与对照模型的判别力及分类性能",
+      "desc_zh": "(A, B) 训练集与时间验证集 ROC 曲线（LR10、RF44 与 Kobayashi / Egami / Sano 评分，标出锁定阈值 0.129）；(C) LR10 预测概率分布；(D) 验证集混淆矩阵；(E) 锁定阈值下灵敏度、特异度、准确度、PPV 与 NPV 对比。",
+      "title_en": "Fig. 3 · Discrimination and Classification Performance",
+      "desc_en": "(A, B) Training and temporal validation ROC curves comparing LR10 (locked threshold 0.129), RF44, and published scores; (C) predicted LR10 risk distributions; (D) validation confusion matrices; (E) sensitivity, specificity, accuracy, PPV, and NPV at locked thresholds."
+    },
+    {
+      "id": "Figure4",
+      "stem": "Figure4_ml_benchmark",
+      "type": "main",
+      "title_zh": "Fig. 4 · 114 模型简约-泛化前沿、过拟合对比与 SHAP 解释",
+      "desc_zh": "(A) 114 模型复杂度-泛化帕累托前沿（LR10 居全局帕累托顶点 1/114，k = 10，AUC 0.735）；(B) 训练表观 vs 时间验证哑铃图与嵌套 5×5 CV（LR10 落差 −0.020 vs 树/核集成 −0.199 至 −0.269）；(C) 共轴 SHAP 重要性与蜂群图；(D) 高危患儿个体 SHAP 瀑布图（0.087 → 0.728）。",
+      "title_en": "Fig. 4 · Parsimony–Generalisation Frontier, Overfitting, and SHAP",
+      "desc_en": "(A) Complexity–generalisation Pareto frontier across 114 models (LR10 at apex 1/114, k = 10, AUC 0.735); (B) train-apparent vs temporal validation dumbbell plot with nested 5×5 CV (−0.020 drop vs −0.199 to −0.269 in ensembles); (C) coaxial mean |SHAP| and beeswarm; (D) high-risk patient waterfall (0.087 to 0.728)."
+    },
+    {
+      "id": "Figure5",
+      "stem": "Figure5_clinical_utility_incremental_value",
+      "type": "main",
+      "title_zh": "Fig. 5 · 验证集临床效用、风险分层与重分类增量",
+      "desc_zh": "(A) 阈值概率 0.05–0.45 决策曲线分析（DCA）；(B) 按训练集三分位风险切点（0.04 与 0.09）的实测与预测抵抗率；(C) 相对日本评分的连续 NRI（+0.31 至 +0.35）与 IDI（+0.058 至 +0.068）；(D) 0.10–0.30 阈值净获益柱图（0.11–0.30 全面优于全部干预与所有评分）。",
+      "title_en": "Fig. 5 · Clinical Utility, Risk Stratification, and Incremental Value",
+      "desc_en": "(A) Validation decision curves (0.05–0.45); (B) observed vs mean predicted resistance across training tertile cut-offs (0.04, 0.09); (C) continuous NRI (+0.31 to +0.35) and IDI (+0.058 to +0.068) vs published scores; (D) net benefit across 0.10–0.30 (LR10 > treat-all at 0.11–0.30)."
+    },
+    {
+      "id": "FigureS1",
+      "stem": "FigureS1_calibration_DCA",
+      "type": "supplementary",
+      "title_zh": "Fig. S1 · 训练与时间验证集模型校准曲线",
+      "desc_zh": "LR10、RF44 与重校准 Kobayashi 评分在训练集及时间验证集的平滑校准曲线（200 次 Bootstrap 95% 置信带）、Brier 评分与 CITL/斜率。",
+      "title_en": "Fig. S1 · Model Calibration Curves (Train & Validation)",
+      "desc_en": "Smoothed lowess calibration curves with 200-bootstrap 95% confidence bands for LR10, RF44, and recalibrated Kobayashi score in training and temporal validation."
+    },
+    {
+      "id": "FigureS2",
+      "stem": "FigureS2_feature_heatmap",
+      "type": "supplementary",
+      "title_zh": "Fig. S2 · 44 项候选变量单因素 AUC 与 AUPRC 热图",
+      "desc_zh": "全部 44 项预设候选指标与整合模型在总体及首剂 IVIG 病程亚组（≤5 天 vs ≥6 天）的单变量判别力热图。",
+      "title_en": "Fig. S2 · Univariable AUC and AUPRC Heatmap (44 Predictors)",
+      "desc_en": "Discrimination of all 44 candidate predictors and integrated models across all patients and timing subgroups (illness day ≤5 vs ≥6)."
+    },
+    {
+      "id": "FigureS3",
+      "stem": "FigureS3_PR_curves",
+      "type": "supplementary",
+      "title_zh": "Fig. S3 · 整体及首剂 IVIG 病程亚组精准率-召回率曲线",
+      "desc_zh": "以 IVIG 抵抗为阳性类，LR10、RF44 与 Kobayashi 评分在总体及按病程分层（≤5 天 vs ≥6 天）的 PR 曲线与 AUPRC。",
+      "title_en": "Fig. S3 · Precision–Recall Curves Across Timing Strata",
+      "desc_en": "Precision–recall curves (IVIG resistance as positive class) across overall validation and illness-day subgroups (≤5 vs ≥6 days)."
+    },
+    {
+      "id": "FigureS4",
+      "stem": "FigureS4_SHAP_dependence",
+      "type": "supplementary",
+      "title_zh": "Fig. S4 · LR10 10 项预测变量的加性 SHAP 依赖曲线",
+      "desc_zh": "基于 200 例训练集背景样本计算的精确干预 SHAP 值（概率尺度）随 10 项指标原始临床数值变化的单调边际效应。",
+      "title_en": "Fig. S4 · Additive SHAP Dependence Plots (LR10)",
+      "desc_en": "Exact interventional Shapley values (probability scale, 200 training background patients) plotted against clinical values across all ten LR10 predictors."
+    },
+    {
+      "id": "FigureS5",
+      "stem": "FigureS5_variable_count_sensitivity",
+      "type": "supplementary",
+      "title_zh": "Fig. S5 · 变量个数 k = 3–20 敏感性分析",
+      "desc_zh": "训练集 5×5 重复交叉验证、表观 AUC 与时间验证集 AUC（含 DeLong 95% CI）随 Bootstrap-LASSO 变量数 k = 3–20 变化的平台效应（在 k = 10 达峰 0.735）。",
+      "title_en": "Fig. S5 · Predictor-Count Sensitivity (k = 3–20)",
+      "desc_en": "Training 5×5 CV, apparent AUC, and temporal validation AUC (with DeLong 95% CIs) across k = 3–20 bootstrap-LASSO predictors peaking at k = 10 (0.735)."
+    }
+  ]
+}

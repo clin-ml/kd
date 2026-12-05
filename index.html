@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>研究总览 — 川崎病 IVIG 抵抗临床预测平台（LR10）</title>
+  <link rel="stylesheet" href="./static/style.css?v=20261205">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="./" class="site-title">
+        <span class="title-icon">KD</span>
+        <span data-i18n="brand">川崎病 IVIG 抵抗预测平台</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="./" class="active" data-i18n="nav_home">研究总览</a></li>
+          <li><a href="./eval/" data-i18n="nav_eval">模型评估工作台</a></li>
+          <li><a href="./predict/" data-i18n="nav_predict">临床预测工作台</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang-btn="en" class="active">EN</button>
+        <button type="button" data-lang-btn="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner" id="overview">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badges">
+              <span class="hero-pill" data-i18n="pill_cohort">昆明医科大学附属儿童医院单中心队列 · n = 1,334</span>
+              <span class="hero-pill" data-i18n="pill_tripod">TRIPOD+AI · 跨期时间验证 (2018–2026)</span>
+              <span class="hero-pill" data-i18n="pill_model">LR10 Firth 惩罚 Logistic 模型</span>
+            </div>
+            <h1 data-i18n="hero_title">透明 Logistic 回归匹敌 113 条机器学习管线预测儿童川崎病 IVIG 抵抗：模型开发、时间验证与校准更新</h1>
+            <p data-i18n="hero_sub">基于 10 项常规入院及首剂 IVIG 前指标构建透明床旁预测模型（LR10），在单中心时间验证中与 113 条嵌套机器学习管线及经典日本评分进行系统对标，并评估跨期校准漂移与本地截距更新策略。</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="./predict/" class="btn-hero-light" data-i18n="cta_predict">打开临床预测工作台</a>
+            <a href="./eval/" class="btn-hero-ghost" data-i18n="cta_eval">查看 9 页签评估工作台</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-layout">
+        <aside class="toc-sidebar" id="tocSidebar">
+          <div class="toc-header" id="tocToggle">
+            <span data-i18n="toc_title">目录导航</span>
+            <span id="tocArrow">▾</span>
+          </div>
+          <nav class="toc-body">
+            <ul>
+              <li><a href="#overview" data-i18n="toc_1">1. Overview</a></li>
+              <li><a href="#cohort" data-i18n="toc_2">2. Cohort &amp; Temporal Split</a></li>
+              <li><a href="#methods" data-i18n="toc_3">3. Modelling &amp; Benchmark</a></li>
+              <li><a href="#findings" data-i18n="toc_4">4. Key Findings</a></li>
+              <li><a href="#thresholds" data-i18n="toc_5">5. Clinical Thresholds &amp; Updating</a></li>
+              <li><a href="#figures" data-i18n="toc_6">6. Main Paper Figures</a></li>
+              <li><a href="#architecture" data-i18n="toc_7">7. Attribution, Contact &amp; Privacy</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="content-article">
+          <div class="wb-cards">
+            <div class="wb-card"><div class="num">1,334</div><div class="label" data-i18n="kpi_n">连续入组队列 (训练 810 / 验证 524)</div></div>
+            <div class="wb-card"><div class="num">8.4% → 18.7%</div><div class="label" data-i18n="kpi_rate">抵抗率变化 (训练 68 / 验证 98 例)</div></div>
+            <div class="wb-card"><div class="num">44 → 10</div><div class="label" data-i18n="kpi_vars">预设锁定常规预测变量</div></div>
+            <div class="wb-card"><div class="num">0.664 / 0.667</div><div class="label" data-i18n="kpi_int">训练集嵌套 CV / 乐观度校正 AUC</div></div>
+            <div class="wb-card ok"><div class="num">0.735</div><div class="label" data-i18n="kpi_val">时间验证集 AUC (LR10)</div></div>
+            <div class="wb-card ok"><div class="num">54.5%</div><div class="label" data-i18n="kpi_ppv">τ=0.129 阳性分层实测抵抗率</div></div>
+          </div>
+
+          <div id="content-zh">
+            <h2 id="cohort">2. 队列筛选与时间划分</h2>
+            <ul>
+              <li><strong>连续入组流程</strong>：自 2014–2026 年昆明医科大学附属儿童医院 4,571 例川崎病住院记录中筛选，关联电子检验与医嘱记录 2,814 例，最终纳入 2018-09-30 至 2026-02-07 接受标准首剂 IVIG 治疗的连续符合条件患儿 <strong>1,334 例</strong>（总 IVIG 抵抗 166 例，12.4%）。</li>
+              <li><strong>按入院年份严格时间划分</strong>：
+                <ul>
+                  <li><strong>开发训练集（2018–2022）</strong>：n = 810，IVIG 抵抗 <strong>68 例（8.4%）</strong>，用于填补常数估计、变量筛选、系数拟合与分类阈值锁定；</li>
+                  <li><strong>独立时间验证集（2023–2026）</strong>：n = 524，IVIG 抵抗 <strong>98 例（18.7%）</strong>，严格隔离用于跨年份泛化与校准漂移检验。</li>
+                </ul>
+              </li>
+              <li><strong>10 项锁定常规预测指标（LR10）</strong>：IVIG 前冠脉最大 Z 值、WBC、RDW-CV、嗜酸性粒细胞比例（EO%）、CRP、首次 IL-6、首次降钙素原（PCT）、任一病原体检测阳性、直接胆红素（DBIL）与首次 G6PD 酶活性。</li>
+            </ul>
+
+            <h2 id="methods">3. 建模设计与 114 管线公平对标</h2>
+            <div class="feature-cards">
+              <div class="feature-card">
+                <h4>训练集单边预处理与变量锁定</h4>
+                <p>还原原始未填补缺失掩码后，缺失值填补常数（连续变量中位数 / 二分类众数）仅在训练集（n = 810）估计并冻结。经 500 次训练集 Bootstrap-LASSO 入选频率排序锁定预设前 10 变量（EPV = 6.8），对 5 项右偏指标（IL-6、CRP、PCT、G6PD、DBIL）取 <code>log(1+x)</code> 后拟合 Firth 惩罚 Logistic 回归。</p>
+              </div>
+              <div class="feature-card">
+                <h4>嵌套交叉验证与多模型对照</h4>
+                <p>在训练集内以 200 次全流程 Bootstrap 估计乐观度（表观 AUC 0.755 → 乐观度校正 AUC 0.667；5×5 嵌套 CV AUC 0.664），并在同一验证集上与重校准及原始整数切点的 Kobayashi / Egami / Sano 评分、44 变量随机森林（RF44）及 113 条嵌套机器学习管线进行系统对比。</p>
+              </div>
+            </div>
+
+            <h2 id="findings">4. 核心结果摘要</h2>
+            <ol>
+              <li><strong>简约模型匹敌复杂机器学习管线</strong>：在 5×5 全嵌套交叉验证中，113 条机器学习管线无一显著优于 LR10（数值较高者配对 P ≥ 0.42，最高 Lasso+RF P = 0.60）。复杂树与核集成模型存在显著训练→验证过拟合落差（−0.199 至 −0.269），而 10 变量 LR10 泛化保持最稳健（落差 −0.020），位于 114 模型复杂度-泛化帕累托前沿顶点（1/114）。</li>
+              <li><strong>显著优于经典日本评分且对缺失处理稳健</strong>：在独立时间验证集中，锁定 LR10 的 AUC 为 <strong>0.735（95% CI 0.672–0.798）</strong>，显著优于 Kobayashi（0.647，DeLong P = 0.015）、Egami（0.633，P = 0.003）与 Sano（0.612，P &lt; 0.001），与 RF44（0.729，P = 0.83）相当；原始整数切点（Kobayashi ≥4、Egami ≥3、Sano ≥2）灵敏度仅 21.4%–31.6%。训练集拟合 MICE 多重插补（验证 AUC 0.727，P = 0.22）与未插补完整评分对比（均 P ≤ 0.024）均证实结论稳健。</li>
+              <li><strong>临床决策净获益与风险富集</strong>：在时间验证集阈值概率 0.11–0.30 区间内，LR10 决策曲线净获益全面高于「全部干预」及三项经典评分，连续 NRI（+0.31 至 +0.35）与 IDI（+0.058 至 +0.068）均显著正向提升；锁定阈值 τ = 0.129 识别出的 16.8% 高危分层实测抵抗率达 54.5%（同期均值的 2.9 倍）。</li>
+              <li><strong>临床生物学一致性</strong>：IVIG 前冠脉最大 Z 值入选稳定性最高（74%，校正 OR 1.42/SD），与炎症负荷（CRP、IL-6、DBIL、RDW-CV）、低 WBC 与嗜酸细胞比例、西南地区地方性较低 G6PD 活性及合并病原体检出一致；剔除病原体变量（LR9，AUC 0.731，P = 0.59）或冠脉 Z 值（AUC 0.725，P = 0.22）仍保持良好判别力。</li>
+              <li><strong>跨期校准漂移与本地截距更新</strong>：由于 2023–2026 年基线抵抗率较 2018–2022 年翻倍（8.4% → 18.7%），原始锁定 LR10 在验证集出现系统性风险低估（O/E = 2.43，CITL = +1.18）；仅用 2023 年单年数据更新截距（+1.05）即可将 2024–2026 年 O/E 由 2.61 矫正至 1.16（Brier 0.151 → 0.136），但不能恢复校准斜率衰减（0.62），提示临床部署须定期实施本地截距更新并持续监测斜率与判别力。</li>
+            </ol>
+
+            <h2 id="thresholds">5. 临床阈值分层策略（独立时间验证集 n = 524）</h2>
+            <p>所有阈值仅在训练集（2018–2022）单次确定并锁定应用于时间验证集（n = 524，98 例阳性，基线抵抗率 18.7%）：</p>
+            <div style="overflow-x:auto;">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th>筛查档位</th>
+                  <th class="num">锁定阈值 τ</th>
+                  <th class="num">标记高危比例</th>
+                  <th class="num">验证灵敏度</th>
+                  <th class="num">验证特异度</th>
+                  <th class="num">PPV (高危抵抗率)</th>
+                  <th class="num">NPV</th>
+                  <th>适用场景与局限说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>高敏感筛查档</td>
+                  <td class="num">0.0352</td>
+                  <td class="num">62.0% (325/524)</td>
+                  <td class="num">80.6%</td>
+                  <td class="num">42.3%</td>
+                  <td class="num">24.3%</td>
+                  <td class="num">90.5%</td>
+                  <td>训练集灵敏度 ≥90%，验证集实测 80.6%，高危标记面较广（62%）</td>
+                </tr>
+                <tr class="primary">
+                  <td>主推荐 Youden 档</td>
+                  <td class="num">0.1293</td>
+                  <td class="num">16.8% (88/524)</td>
+                  <td class="num">49.0%</td>
+                  <td class="num">90.6%</td>
+                  <td class="num">54.5%</td>
+                  <td class="num">88.5%</td>
+                  <td>风险富集分层（阳性层抵抗率 54.5%，为均值的 2.9 倍）；非排除试验</td>
+                </tr>
+                <tr>
+                  <td>高特异预警档</td>
+                  <td class="num">0.2500</td>
+                  <td class="num">4.8% (25/524)</td>
+                  <td class="num">17.3%</td>
+                  <td class="num">98.1%</td>
+                  <td class="num">68.0%</td>
+                  <td class="num">83.8%</td>
+                  <td>极高危人群精准预警，灵敏度低，需配合标准临床监护</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+
+          <div id="content-en" style="display:none;">
+            <h2 id="cohort-en">2. Cohort Screening and Temporal Split</h2>
+            <ul>
+              <li><strong>Consecutive Eligibility</strong>: Among 4,571 Kawasaki disease hospitalisations at Kunming Children's Hospital (2014–2026), 2,814 were linked to complete laboratory and treatment order records, yielding <strong>1,334 consecutive eligible children</strong> treated with standard initial IVIG (2018-09-30 to 2026-02-07; 166 IVIG-resistant events, 12.4%).</li>
+              <li><strong>Strict Calendar-Period Split</strong>:
+                <ul>
+                  <li><strong>Training Cohort (2018–2022)</strong>: n = 810, <strong>68 IVIG-resistant events (8.4%)</strong>, used exclusively for imputation constants, predictor selection, model fitting, and threshold locking.</li>
+                  <li><strong>Temporal Validation Cohort (2023–2026)</strong>: n = 524, <strong>98 IVIG-resistant events (18.7%)</strong>, held out strictly for single-pass temporal evaluation and calibration-drift assessment.</li>
+                </ul>
+              </li>
+              <li><strong>Ten Locked Routine Predictors (LR10)</strong>: Pre-IVIG maximum coronary Z-score, WBC, RDW-CV, eosinophil percentage (EO%), CRP, first IL-6, first procalcitonin (PCT), any pathogen detected, direct bilirubin (DBIL), and first G6PD activity.</li>
+            </ul>
+
+            <h2 id="methods-en">3. Modelling Discipline and 114-Pipeline Benchmark</h2>
+            <div class="feature-cards">
+              <div class="feature-card">
+                <h4>Train-Only Preprocessing &amp; Stability Selection</h4>
+                <p>After restoring original un-imputed missingness masks, median/mode imputation constants were frozen strictly on training data (n = 810). Ten prespecified predictors (EPV = 6.8) were locked via 500-resample bootstrap-LASSO stability selection, with <code>log(1+x)</code> applied to five skewed biomarkers (IL-6, CRP, PCT, G6PD, DBIL) prior to Firth penalised logistic regression.</p>
+              </div>
+              <div class="feature-card">
+                <h4>Nested Cross-Validation &amp; Fair Benchmarking</h4>
+                <p>Whole-procedure training-only bootstrap (B = 200) quantified optimism (apparent AUC 0.755 to optimism-corrected 0.667; 5×5 nested CV AUC 0.664). LR10 was compared fairly against recalibrated and original-cutoff Kobayashi, Egami, and Sano scores, a 44-variable random forest (RF44), and 113 nested ML pipelines.</p>
+              </div>
+            </div>
+
+            <h2 id="findings-en">4. Summary of Key Findings</h2>
+            <ol>
+              <li><strong>Parsimony Matches Complex ML Pipelines</strong>: Under fully nested 5×5 CV, none of the 113 ML pipelines significantly outperformed LR10 (all paired P ≥ 0.42 among numerically higher pipelines; top Lasso+RF P = 0.60). Complex tree and kernel ensembles suffered steep train-to-validation drops (−0.199 to −0.269), whereas LR10 retained minimal generalisation loss (−0.020) and occupied the global Pareto apex (1/114).</li>
+              <li><strong>Superiority Over Published Scores &amp; Missing-Data Robustness</strong>: In independent temporal validation, locked LR10 achieved an <strong>AUC of 0.735 (95% CI 0.672–0.798)</strong>, outperforming Kobayashi (0.647, P = 0.015), Egami (0.633, P = 0.003), and Sano (0.612, P &lt; 0.001) and matching RF44 (0.729, P = 0.83); original integer cut-offs had sensitivities of 21.4%–31.6%. Train-fitted MICE multiple imputation (AUC 0.727, P = 0.22) and un-imputed complete-score analyses (all P ≤ 0.024) confirmed robustness.</li>
+              <li><strong>Clinical Utility &amp; Risk Enrichment</strong>: Across decision-relevant threshold probabilities of 0.11–0.30, LR10 yielded higher net benefit than treat-all and all comparator scores, with positive continuous NRI (+0.31 to +0.35) and IDI (+0.058 to +0.068). At the locked threshold τ = 0.129, the 16.8% high-risk stratum had 54.5% observed resistance (2.9-fold contemporaneous prevalence).</li>
+              <li><strong>Clinical &amp; Biological Plausibility</strong>: Pre-IVIG coronary Z-score had the highest bootstrap stability (74%, adjusted OR 1.42/SD), complementing systemic hyperinflammation (CRP, IL-6, DBIL, RDW-CV), leukocyte margination (lower WBC and eosinophils), endemic lower G6PD activity, and pathogen detection. Sensitivity models omitting pathogen status (LR9, AUC 0.731, P = 0.59) or coronary Z-score (AUC 0.725, P = 0.22) preserved discrimination.</li>
+              <li><strong>Temporal Calibration Drift &amp; Local Updating</strong>: As resistance incidence doubled (8.4% to 18.7%), locked LR10 underestimated absolute risk (O/E 2.43, CITL +1.18). Updating only the intercept from 2023 admissions (+1.05 logits) restored average 2024–2026 calibration (O/E 2.61 → 1.16; Brier 0.151 → 0.136) without restoring attenuated calibration slope (0.62), highlighting the need for periodic intercept updating alongside ongoing slope and discrimination monitoring.</li>
+            </ol>
+
+            <h2 id="thresholds-en">5. Clinical Threshold Stratification (Temporal Validation n = 524)</h2>
+            <p>All cut-offs were locked exclusively in the training cohort (2018–2022) and applied unchanged to temporal validation (n = 524, 98 events, 18.7% incidence):</p>
+            <div style="overflow-x:auto;">
+            <table class="wb-table">
+              <thead>
+                <tr>
+                  <th>Screening Tier</th>
+                  <th class="num">Locked τ</th>
+                  <th class="num">Flagged High-Risk</th>
+                  <th class="num">Val. Sensitivity</th>
+                  <th class="num">Val. Specificity</th>
+                  <th class="num">PPV</th>
+                  <th class="num">NPV</th>
+                  <th>Clinical Positioning &amp; Caveat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>High-Sensitivity</td>
+                  <td class="num">0.0352</td>
+                  <td class="num">62.0% (325/524)</td>
+                  <td class="num">80.6%</td>
+                  <td class="num">42.3%</td>
+                  <td class="num">24.3%</td>
+                  <td class="num">90.5%</td>
+                  <td>Train sensitivity ≥90%, validation sensitivity 80.6% with wide 62% flagging</td>
+                </tr>
+                <tr class="primary">
+                  <td>Primary Youden</td>
+                  <td class="num">0.1293</td>
+                  <td class="num">16.8% (88/524)</td>
+                  <td class="num">49.0%</td>
+                  <td class="num">90.6%</td>
+                  <td class="num">54.5%</td>
+                  <td class="num">88.5%</td>
+                  <td>Risk-enrichment adjunct (2.9× baseline resistance); not a rule-out test</td>
+                </tr>
+                <tr>
+                  <td>High-Specificity</td>
+                  <td class="num">0.2500</td>
+                  <td class="num">4.8% (25/524)</td>
+                  <td class="num">17.3%</td>
+                  <td class="num">98.1%</td>
+                  <td class="num">68.0%</td>
+                  <td class="num">83.8%</td>
+                  <td>Targeted escalation warning for highest-risk subset; low sensitivity</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+
+          <h2 id="figures" data-i18n="sec_figures">6. 论文主图速览（Fig. 1–5）</h2>
+          <p data-i18n="sec_figures_sub">点击任意缩略图查看大图，或进入 <a href="./eval/?tab=figures"><strong>模型评估工作台 → 论文图表画廊</strong></a> 查看全部 10 张终版主图与补充图（Fig. 1–5 &amp; Fig. S1–S5）。</p>
+          <div class="fig-grid" id="home-fig-grid"></div>
+
+          <h2 id="architecture" data-i18n="sec_arch">7. 研究团队、联系邮箱与隐私声明</h2>
+          <p data-i18n="arch_body">
+            <strong>研究单位</strong>：昆明医科大学附属儿童医院（昆明市儿童医院）肾脏风湿免疫科、超声科、云南省儿童重大疾病研究重点实验室、云南省儿童健康与疾病临床医学研究中心；大理大学临床医学院。<br>
+            <strong>作者与联系邮箱</strong>：陈继宇（<a href="mailto:chenjiyu1994@hotmail.com">chenjiyu1994@hotmail.com</a>）；共同通讯作者：张铁松（<a href="mailto:zts68420@sina.com">zts68420@sina.com</a>）、李利（<a href="mailto:lili10@kmmu.edu.cn">lili10@kmmu.edu.cn</a>）。<br>
+            <strong>分析与建模代码</strong>：不对外公开，如有合理学术复现或合作需求，可向通讯作者申请获取。<br>
+            <strong>数据安全与科研声明</strong>：本网站采用零后端纯静态架构与本地化 Apache ECharts v5，全站仅公开汇总统计指标、锁定模型参数、论文终版图表与 3 例完全合成虚拟教学病例，<strong>不包含任何真实患者个体记录或可识别信息</strong>。预测结果仅供医学科研验证与学术评审参考，不可替代执业医师临床诊疗决策。
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="fig-lightbox" id="figLightbox" role="dialog" aria-modal="true">
+    <div class="fig-lightbox-box">
+      <div class="fig-lightbox-head">
+        <h4 id="lbTitle">图表预览</h4>
+        <button type="button" class="fig-lightbox-close" id="lbClose" aria-label="Close">×</button>
+      </div>
+      <div class="fig-lightbox-body"><img id="lbImg" src="" alt="Figure preview"></div>
+      <div class="fig-lightbox-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer_title">儿童川崎病 IVIG 抵抗临床预测模型（LR10）在线评估与预测平台</p>
+      <p class="footer-meta">
+        <span data-i18n="footer_contact">所有者 / 联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a></span>
+        · Clinical Prediction Web Portal · Apache ECharts v5 · Research Use Only
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    var I18N = {
+      zh: {
+        brand: '川崎病 IVIG 抵抗预测平台',
+        nav_home: '研究总览', nav_eval: '模型评估工作台', nav_predict: '临床预测工作台',
+        pill_cohort: '昆明医科大学附属儿童医院单中心队列 · n = 1,334',
+        pill_tripod: 'TRIPOD+AI · 跨期时间验证 (2018–2026)',
+        pill_model: 'LR10 Firth 惩罚 Logistic 模型',
+        hero_title: '透明 Logistic 回归匹敌 113 条机器学习管线预测儿童川崎病 IVIG 抵抗：模型开发、时间验证与校准更新',
+        hero_sub: '基于 10 项常规入院及首剂 IVIG 前指标构建透明床旁预测模型（LR10），在单中心时间验证中与 113 条嵌套机器学习管线及经典日本评分进行系统对标，并评估跨期校准漂移与本地截距更新策略。',
+        cta_predict: '打开临床预测工作台', cta_eval: '查看 9 页签评估工作台',
+        toc_title: '目录导航', toc_1: '1. 研究总览', toc_2: '2. 队列筛选与时间划分', toc_3: '3. 建模设计与对标方法',
+        toc_4: '4. 核心结果摘要', toc_5: '5. 临床阈值分层与校准更新', toc_6: '6. 论文主图速览', toc_7: '7. 研究团队、联系邮箱与隐私声明',
+        kpi_n: '连续入组队列 (训练 810 / 验证 524)', kpi_rate: '抵抗率变化 (训练 68 / 验证 98 例)',
+        kpi_vars: '预设锁定常规预测变量', kpi_int: '训练集嵌套 CV / 乐观度校正 AUC',
+        kpi_val: '时间验证集 AUC (LR10)', kpi_ppv: 'τ=0.129 阳性分层实测抵抗率',
+        sec_figures: '6. 论文主图速览（Fig. 1–5）',
+        sec_figures_sub: '点击任意缩略图查看大图，或前往 <a href="./eval/?tab=figures"><strong>模型评估工作台 → 论文图表画廊</strong></a> 查看全部 10 张终版主图与补充图（Fig. 1–5 &amp; Fig. S1–S5）。',
+        sec_arch: '7. 研究团队、联系邮箱与隐私声明',
+        arch_body: '<strong>研究单位</strong>：昆明医科大学附属儿童医院（昆明市儿童医院）肾脏风湿免疫科、超声科、云南省儿童重大疾病研究重点实验室、云南省儿童健康与疾病临床医学研究中心；大理大学临床医学院。<br><strong>作者与联系邮箱</strong>：陈继宇（<a href="mailto:chenjiyu1994@hotmail.com">chenjiyu1994@hotmail.com</a>）；共同通讯作者：张铁松（<a href="mailto:zts68420@sina.com">zts68420@sina.com</a>）、李利（<a href="mailto:lili10@kmmu.edu.cn">lili10@kmmu.edu.cn</a>）。<br><strong>分析与建模代码</strong>：不对外公开，如有合理学术复现或合作需求，可向通讯作者申请获取。<br><strong>数据安全与科研声明</strong>：本网站采用零后端纯静态架构与本地化 Apache ECharts v5，全站仅公开汇总统计指标、锁定模型参数、论文终版图表与 3 例完全合成虚拟教学病例，<strong>不包含任何真实患者个体记录或可识别信息</strong>。预测结果仅供医学科研验证与学术评审参考，不可替代执业医师临床诊疗决策。',
+        footer_title: '儿童川崎病 IVIG 抵抗临床预测模型（LR10）在线评估与预测平台',
+        footer_contact: '所有者 / 联系邮箱：<a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>',
+        tag_main: '论文主图'
+      },
+      en: {
+        brand: 'KD IVIG Resistance Prediction Portal',
+        nav_home: 'Overview', nav_eval: 'Evaluation Workbench', nav_predict: 'Risk Calculator',
+        pill_cohort: "Kunming Children's Hospital Cohort · n = 1,334",
+        pill_tripod: 'TRIPOD+AI · Temporal Validation (2018–2026)',
+        pill_model: 'LR10 Firth Penalised Logistic Model',
+        hero_title: 'Transparent Logistic Regression Matches 113 Machine-Learning Pipelines for Predicting IVIG Resistance in Children with Kawasaki Disease: Development, Temporal Validation, and Calibration Updating',
+        hero_sub: 'A transparent ten-predictor Firth logistic model (LR10) from routine pre-IVIG indices, benchmarked against 113 nested ML pipelines and published Japanese scores with explicit assessment of temporal calibration drift and local intercept updating.',
+        cta_predict: 'Open Risk Calculator', cta_eval: 'Explore 9-Tab Evaluation',
+        toc_title: 'Contents', toc_1: '1. Overview', toc_2: '2. Cohort & Temporal Split', toc_3: '3. Modelling & Benchmark',
+        toc_4: '4. Key Findings', toc_5: '5. Clinical Thresholds & Updating', toc_6: '6. Main Paper Figures', toc_7: '7. Team, Contact & Privacy',
+        kpi_n: 'Consecutive Cohort (Train 810 / Val 524)', kpi_rate: 'Resistance Rate (Train 68 / Val 98)',
+        kpi_vars: 'Locked Routine Predictors', kpi_int: 'Train Nested CV / Optimism-Corr. AUC',
+        kpi_val: 'Temporal Validation AUC (LR10)', kpi_ppv: 'Observed Resistance at τ = 0.129',
+        sec_figures: '6. Main Manuscript Figures (Fig. 1–5)',
+        sec_figures_sub: 'Click any figure to inspect full resolution, or open <a href="./eval/?tab=figures"><strong>Evaluation Workbench → Paper Figures</strong></a> for all 10 manuscript figures (Fig. 1–5 &amp; Fig. S1–S5).',
+        sec_arch: '7. Study Team, Contact & Data Privacy',
+        arch_body: "<strong>Institutions</strong>: Children's Hospital Affiliated to Kunming Medical University (Kunming Children's Hospital) &amp; School of Clinical Medicine, Dali University.<br><strong>Authors &amp; Contact</strong>: Jiyu Chen (<a href=\"mailto:chenjiyu1994@hotmail.com\">chenjiyu1994@hotmail.com</a>); Corresponding authors: Tiesong Zhang (<a href=\"mailto:zts68420@sina.com\">zts68420@sina.com</a>) &amp; Li Li (<a href=\"mailto:lili10@kmmu.edu.cn\">lili10@kmmu.edu.cn</a>).<br><strong>Analysis &amp; Modelling Code</strong>: Available from the corresponding authors upon reasonable academic request.<br><strong>Privacy &amp; Research Notice</strong>: Built with a zero-backend static architecture and localized Apache ECharts v5, this site hosts strictly aggregated summary statistics, locked model weights, manuscript figures, and three synthetic teaching cases. <strong>Zero individual patient records or identifiers are stored.</strong> For research and peer-review use only; not for standalone clinical decision-making.",
+        footer_title: 'Kawasaki Disease IVIG Resistance Prediction Portal (LR10)',
+        footer_contact: 'Contact / Owner: <a href="mailto:chenjiyu1994@hotmail.com" style="color:inherit;text-decoration:underline;">chenjiyu1994@hotmail.com</a>',
+        tag_main: 'Main Figure'
+      }
+    };
+
+    var _LANG = (function() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'en' || q === 'zh') { localStorage.setItem('kd_portal_lang_v2', q); return q; }
+      return localStorage.getItem('kd_portal_lang_v2') || 'en';
+    })();
+    var _FIG_DATA = null;
+
+    function _renderHomeFigs() {
+      if (!_FIG_DATA) return;
+      var mains = (_FIG_DATA.figures || []).filter(function(f) { return f.type === 'main'; });
+      var html = '';
+      mains.forEach(function(f) {
+        var title = _LANG === 'en' ? f.title_en : f.title_zh;
+        var desc = _LANG === 'en' ? f.desc_en : f.desc_zh;
+        var src = './static/figures/' + f.stem + '.png?v=20261204';
+        html += '<div class="fig-card" data-src="' + src + '" data-title="' + title + '" data-cap="' + desc + '">' +
+          '<div class="fig-thumb"><img src="' + src + '" alt="' + f.id + '" loading="lazy"></div>' +
+          '<div class="fig-meta"><span class="fig-tag main">' + I18N[_LANG].tag_main + '</span>' +
+          '<div class="fig-title">' + title + '</div><p class="fig-desc">' + desc + '</p></div></div>';
+      });
+      var g = document.getElementById('home-fig-grid');
+      g.innerHTML = html;
+      g.querySelectorAll('.fig-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          document.getElementById('lbImg').src = card.dataset.src;
+          document.getElementById('lbTitle').textContent = card.dataset.title || '';
+          document.getElementById('lbCap').textContent = card.dataset.cap || '';
+          document.getElementById('figLightbox').classList.add('open');
+        });
+      });
+    }
+
+    function _applyLang(lang) {
+      _LANG = lang;
+      localStorage.setItem('kd_portal_lang_v2', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.title = lang === 'en' ? 'Overview — KD IVIG Resistance Prediction Portal (LR10)' : '研究总览 — 川崎病 IVIG 抵抗临床预测平台（LR10）';
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b) { b.classList.toggle('active', b.dataset.langBtn === lang); });
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.dataset.i18n;
+        if (dict[k] != null) el.innerHTML = dict[k];
+      });
+      document.getElementById('content-zh').style.display = lang === 'zh' ? 'block' : 'none';
+      document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
+      // Keep TOC anchors synced to visible section ids
+      var mapEn = { '#cohort': '#cohort-en', '#methods': '#methods-en', '#findings': '#findings-en', '#thresholds': '#thresholds-en' };
+      var mapZh = { '#cohort-en': '#cohort', '#methods-en': '#methods', '#findings-en': '#findings', '#thresholds-en': '#thresholds' };
+      document.querySelectorAll('.toc-body a').forEach(function(a) {
+        var h = a.getAttribute('href');
+        if (lang === 'en' && mapEn[h]) a.setAttribute('href', mapEn[h]);
+        if (lang === 'zh' && mapZh[h]) a.setAttribute('href', mapZh[h]);
+      });
+      _renderHomeFigs();
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target.dataset && e.target.dataset.langBtn) _applyLang(e.target.dataset.langBtn);
+    });
+
+    (function() {
+      var sidebar = document.getElementById('tocSidebar');
+      var toggle = document.getElementById('tocToggle');
+      var arrow = document.getElementById('tocArrow');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function() {
+          sidebar.classList.toggle('toc-collapsed');
+          arrow.textContent = sidebar.classList.contains('toc-collapsed') ? '▸' : '▾';
+        });
+      }
+      document.querySelector('.nav-toggle').addEventListener('click', function() {
+        document.querySelector('.site-nav').classList.toggle('active');
+      });
+      var lb = document.getElementById('figLightbox');
+      document.getElementById('lbClose').addEventListener('click', function() { lb.classList.remove('open'); });
+      lb.addEventListener('click', function(e) { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+      fetch('./data/figures_manifest.json').then(function(r) { return r.json(); }).then(function(d) {
+        _FIG_DATA = d;
+        _applyLang(_LANG);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1758 @@
+{
+  "by_model": {
+    "LR10": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.1736
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.153
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1406
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1295
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1233
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1119
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.1011
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0973
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.0984
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0944
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0889
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0821
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0805
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0718
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0695
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0562
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0529
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0489
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0463
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0415
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.035
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0333
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.033
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0295
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0274
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0258
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0237
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0215
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0194
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0191
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0131
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0137
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0134
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0132
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.011
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0088
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0078
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0075
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0066
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0064
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0037
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0035
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0048
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0027
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0026
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0025
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0004
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": -0.0016
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": -0.0018
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": -0.0019
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": -0.0021
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": -0.0022
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": -0.0024
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": -0.0026
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": -0.0028
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": -0.0029
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": -0.0032
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": -0.0034
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": -0.0055
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": -0.0057
+          }
+        ]
+      }
+    },
+    "RF44": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.179
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.1678
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1605
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1457
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1355
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1245
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.1173
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0988
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.0882
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0846
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0785
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0712
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0682
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0659
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0615
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0476
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0425
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0393
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0372
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0372
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.0336
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0306
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.0302
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0243
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0197
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0158
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0119
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0126
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0019
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0019
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": 0.0
+          }
+        ]
+      }
+    },
+    "Kobayashi": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.1788
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.1704
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1619
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1531
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1442
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1228
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.083
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0796
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.0699
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0676
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0462
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0448
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0343
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0336
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0329
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0086
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0083
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0079
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0075
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0095
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.0094
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0093
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.0092
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0076
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0038
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": 0.0
+          }
+        ]
+      }
+    },
+    "Egami": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.1788
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.1704
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1619
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1531
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1295
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1229
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.1162
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0668
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.0642
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0615
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0452
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.044
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0427
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0414
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0159
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0155
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0151
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0147
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0143
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0029
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.0028
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0027
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.0027
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0026
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0025
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": 0.0
+          }
+        ]
+      }
+    },
+    "Sano": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.1788
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.1704
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1619
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1531
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1442
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1081
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.1025
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0968
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.091
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0341
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0335
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0328
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0321
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0314
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0306
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0299
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0015
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0015
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0015
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0014
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.0014
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0014
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.0013
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0013
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0013
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0012
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": 0.0
+          }
+        ]
+      }
+    },
+    "Treat All": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.1788
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.1704
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.1619
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.1531
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.1442
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.1351
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.1258
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.1163
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.1066
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0967
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0865
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0762
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0655
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0547
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0436
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0322
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0205
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0086
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": -0.0037
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": -0.0162
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": -0.0291
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": -0.0423
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": -0.0558
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": -0.0697
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": -0.084
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": -0.0986
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": -0.1137
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": -0.1291
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": -0.145
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": -0.1614
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": -0.1782
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": -0.1956
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": -0.2134
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": -0.2318
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": -0.2507
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": -0.2703
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": -0.2904
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": -0.3113
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": -0.3327
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": -0.355
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": -0.3779
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": -0.4017
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": -0.4263
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": -0.4517
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": -0.4781
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": -0.5055
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": -0.5339
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": -0.5634
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": -0.5941
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": -0.626
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": -0.6591
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": -0.6937
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": -0.7297
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": -0.7673
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": -0.8066
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": -0.8477
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": -0.8906
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": -0.9357
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": -0.9829
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": -1.0324
+          }
+        ]
+      }
+    },
+    "Treat None": {
+      "dca": {
+        "thresholds": [
+          {
+            "threshold": 0.01,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.02,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.03,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.04,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.05,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.06,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.07,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.08,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.09,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.1,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.11,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.12,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.13,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.14,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.15,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.16,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.17,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.18,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.19,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.2,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.21,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.22,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.23,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.24,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.25,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.26,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.27,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.28,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.29,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.3,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.31,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.32,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.33,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.34,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.35,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.36,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.37,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.38,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.39,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.4,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.41,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.42,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.43,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.44,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.45,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.46,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.47,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.48,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.49,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.5,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.51,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.52,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.53,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.54,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.55,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.56,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.57,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.58,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.59,
+            "net_benefit": 0.0
+          },
+          {
+            "threshold": 0.6,
+            "net_benefit": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "reclassification_vs_scores": [
+    {
+      "comparator": "Kobayashi",
+      "continuous_NRI": 0.3054,
+      "NRI_CI_low": 0.1966,
+      "NRI_CI_high": 0.4102,
+      "IDI": 0.0579,
+      "IDI_CI_low": 0.035,
+      "IDI_CI_high": 0.0798,
+      "delong_p_vs_A": 0.0151
+    },
+    {
+      "comparator": "Egami",
+      "continuous_NRI": 0.3453,
+      "NRI_CI_low": 0.2378,
+      "NRI_CI_high": 0.4577,
+      "IDI": 0.0643,
+      "IDI_CI_low": 0.0404,
+      "IDI_CI_high": 0.0879,
+      "delong_p_vs_A": 0.0032
+    },
+    {
+      "comparator": "Sano",
+      "continuous_NRI": 0.3547,
+      "NRI_CI_low": 0.2436,
+      "NRI_CI_high": 0.4638,
+      "IDI": 0.0683,
+      "IDI_CI_low": 0.0445,
+      "IDI_CI_high": 0.0905,
+      "delong_p_vs_A": 0.0001
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Local server / auth / raw data exclusions
+secure_server.py
+auth_config.json
+.env
+*.xlsx
+*.joblib
+.DS_Store
+__pycache__/
